@@ -322,12 +322,23 @@
  color: #991b1b;
  border-color: #fca5a5;
  }
+ .inline-link {
+ color: var(--chc-navy);
+ font-weight: 600;
+ text-decoration: underline;
+ }
+ .legal-footer {
+ text-align: center;
+ font-size: 13px;
+ color: var(--chc-slate-body);
+ margin-top: 16px;
+ }
  </style>
 </head>
 <body>
 
 <h1>CHC Blueprint</h1>
-<div class="subtitle-main">NHS CHC &amp; PUPoC Claim Checklist</div>
+<div class="subtitle-main">NHS CHC &amp; PUPoC Claim Checklist (England &amp; Wales only)</div>
 
 <div class="download-bar">
  <button type="button" class="action-download-btn" onclick="downloadProgress()">Download Checklist</button>
@@ -440,12 +451,12 @@
  GP and care home records are the minimum needed to start, but the more supporting evidence you gather from the extra providers below (such as district nursing, hospital discharge summaries, and social care files), the stronger your claim will be. Check Sections 3 and 4 before sending your requests.
  </div>
 
- <!-- Mid-Page Call to Action Box (Replace YOUR_TEMPLATE_LINK with Payhip URL when ready) -->
+ <!-- Mid-Page Call to Action Box -->
  <div class="next-steps-container">
  <div class="next-steps-title">Missing Authority and/or Records?</div>
  <div class="next-steps-subtitle">Get the Letter of Authority and statutory GP &amp; care home request letters in one pack.</div>
  <div class="button-grid">
- <a href="YOUR_TEMPLATE_LINK" class="chc-button">
+ <a href="https://chcblueprint.co.uk" class="chc-button">
  <span class="button-header">Get Template Pack</span>
  <span class="button-sub">Instant Access (£49)</span>
  </a>
@@ -578,18 +589,18 @@
  <button type="button" class="reset-btn" onclick="resetChecklist()">Reset Form &amp; Ticks</button>
  </div>
 
- <!-- Bottom Call to Action Box (Replace YOUR_TEMPLATE_LINK with Payhip URL when ready) -->
+ <!-- Bottom Call to Action Box -->
  <div class="next-steps-container">
  <div class="next-steps-title">Ready to take the next step?</div>
  <div class="next-steps-subtitle">Bought the Template Pack (£49)? We credit your £49 back if you upgrade to an Audit (£249).</div>
  <div class="button-grid">
- <a href="YOUR_TEMPLATE_LINK" class="chc-button">
+ <a href="https://chcblueprint.co.uk" class="chc-button">
  <span class="button-header">Need Records?</span>
- <span class="button-sub">Get Your Template Pack (£49)</span>
+ <span class="button-sub">Get the Template Pack (£49)</span>
  </a>
  <a href="https://chcblueprint.co.uk" class="chc-button">
  <span class="button-header">Got Everything?</span>
- <span class="button-sub">Get Your Audit (£249)</span>
+ <span class="button-sub">Audit the Records (£249)</span>
  </a>
  </div>
  </div>
@@ -597,6 +608,10 @@
  <!-- Bottom Matching Centered Download Button -->
  <div class="download-bar" style="margin-bottom: 0;">
  <button type="button" class="action-download-btn" onclick="downloadProgress()">Download Checklist</button>
+ </div>
+
+ <div class="legal-footer">
+ &copy; 2026 CROWDROP LTD (trading as CHC Blueprint) &bull; England &amp; Wales only &bull; <a href="privacy.html" class="inline-link">Privacy Policy</a> &bull; <a href="terms.html" class="inline-link">Terms of Service</a>
  </div>
 </div>
 
