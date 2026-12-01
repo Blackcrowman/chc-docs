@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Record Audit Upload - CHC Blueprint</title>
+  <style>
+    :root {
+      --chc-navy: #1E3A8A;
+      --chc-green: #188038;
+      --chc-light-bg: #EBF2FA;
+      --chc-border: #1E3A8A;
+      --chc-slate-dark: #1E293B;
+      --chc-slate-body: #334155;
+      --chc-footer-bg: #F3F4F6;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--chc-slate-dark);
+      line-height: 1.55;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 20px 32px 20px;
+      background-color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1 {
+      color: var(--chc-navy);
+      text-align: center;
+      margin: 0 0 4px 0;
+      font-size: 28px;
+      font-weight: 800;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .subtitle-main {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--chc-navy);
+      margin-bottom: 20px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid var(--chc-border);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .section-box {
+      border: 1.5px solid var(--chc-border);
+      border-radius: 8px;
+      margin-bottom: 18px;
+      background-color: #ffffff;
+      overflow: hidden;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .section-header {
+      background-color: var(--chc-navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .section-content {
+      padding: 18px 20px;
+      background-color: #ffffff;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--chc-slate-body);
+    }
+    .section-content strong {
+      color: var(--chc-slate-dark);
+    }
+    ul {
+      padding-left: 1.5rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    li {
+      margin-bottom: 0.875rem;
+      orphans: 3;
+      widows: 3;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      orphans: 3;
+      widows: 3;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    .upload-launch-wrap {
+      margin: 1.25rem 0 0.5rem 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .upload-launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--chc-green);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 6px;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: opacity 0.2s ease;
+    }
+    .upload-launch-btn:hover {
+      opacity: 0.92;
+    }
+    .upload-launch-btn:focus-visible,
+    .inline-link:focus-visible {
+      outline: 3px solid var(--chc-navy);
+      outline-offset: 2px;
+    }
+    .inline-link {
+      color: var(--chc-navy);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .inline-link:hover {
+      opacity: 0.8;
+    }
+    .next-steps-container {
+      border: 2px solid var(--chc-border);
+      background-color: var(--chc-footer-bg);
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+      margin-bottom: 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .next-steps-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--chc-navy);
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+    .next-steps-copy {
+      font-size: 15px;
+      color: var(--chc-slate-body);
+      margin: 0;
+      orphans: 3;
+      widows: 3;
+    }
+    @media (max-width: 640px) {
+      .upload-launch-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>CHC Blueprint</h1>
+<div class="subtitle-main">Record Audit Upload</div>
+
+<div class="container">
+  <!-- Section 1: Upload Link -->
+  <div class="section-box">
+    <div class="section-header">1. Upload Your Records</div>
+    <div class="section-content">
+      <p>Send all records together in one upload for the Full Record Audit so everything stays matched to the case from the start.</p>
+
+      <div class="upload-launch-wrap">
+        <a href="https://chcblueprint.transfernow.net/en/push" target="_blank" rel="noopener noreferrer" class="upload-launch-btn">Upload Records</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: What to Gather and How to Send -->
+  <div class="section-box">
+    <div class="section-header">2. What to Gather &amp; How to Send</div>
+    <div class="section-content">
+      <p>Send clear copies of the records that show care needs and how past funding decisions were handled, keeping everything together in a single upload.</p>
+
+      <ul>
+        <li><strong>Brief summary:</strong> A short note stating the person's current care setting, the dates covered by the records, and any specific questions you want checked.</li>
+        <li><strong>Care and medical records:</strong> All records showing care and medical needs, including social care and clinical assessments.</li>
+        <li><strong>Funding:</strong> Care home fee statements and invoices.</li>
+        <li><strong>ICB / NHS:</strong> CHC checklists, Decision Support Tool (DST) paperwork, NHS Continuing Healthcare funding outcome letters, and any prior review, appeal, or PUPoC correspondence showing how past funding decisions were handled.</li>
+        <li><strong>File format and sending together:</strong> We need PDF files for review, and to reduce file transfer size we suggest they are zipped before sending all together in one upload.</li>
+        <li><strong>Privacy:</strong> You can see our GDPR policy <a href="privacy.html" class="inline-link">here</a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Contact Box -->
+  <div class="next-steps-container">
+    <div class="next-steps-title">Questions &amp; Support</div>
+    <p class="next-steps-copy">
+      Need help with your upload? Email <a href="mailto:info@chcblueprint.co.uk" class="inline-link">info@chcblueprint.co.uk</a>.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
+```[cite: 5, 6]
