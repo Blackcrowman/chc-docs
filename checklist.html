@@ -1,733 +1,1283 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>NHS CHC Claim Checklist - CHC Blueprint</title>
- <style>
- :root {
- --chc-navy: #1E3A8A;
- --chc-green: #188038;
- --chc-light-bg: #EBF2FA;
- --chc-border: #1E3A8A;
- --chc-slate-dark: #1E293B;
- --chc-slate-body: #334155;
- --chc-footer-bg: #F3F4F6;
- }
- *, *::before, *::after {
- box-sizing: border-box;
- }
- body {
- font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
- color: var(--chc-slate-dark);
- line-height: 1.45;
- max-width: 860px;
- margin: 0 auto;
- padding: 20px 20px 32px 20px;
- background-color: #f8fafc;
- -webkit-font-smoothing: antialiased;
- }
- h1 {
- color: var(--chc-navy);
- text-align: center;
- margin: 0 0 4px 0;
- font-size: 28px;
- font-weight: 800;
- }
- .subtitle-main {
- text-align: center;
- font-size: 16px;
- font-weight: 600;
- color: var(--chc-navy);
- margin-bottom: 16px;
- }
- .download-bar {
- text-align: center;
- margin-bottom: 20px;
- margin-top: 15px;
- }
- .action-download-btn {
- background-color: var(--chc-navy);
- color: #ffffff;
- border: none;
- padding: 11px 18px;
- border-radius: 6px;
- font-size: 15px;
- font-weight: 700;
- font-family: inherit;
- cursor: pointer;
- box-shadow: 0 1px 3px rgba(0,0,0,0.1);
- transition: opacity 0.2s ease;
- }
- .action-download-btn:hover {
- opacity: 0.92;
- }
- .container {
- max-width: 860px;
- margin: 0 auto;
- background: #ffffff;
- border: 2px solid var(--chc-border);
- border-radius: 10px;
- padding: 22px;
- box-shadow: 0 4px 6px rgba(0,0,0,0.05);
- }
- .card {
- border: 1.5px solid var(--chc-border);
- border-radius: 8px;
- background-color: var(--chc-light-bg);
- margin-bottom: 18px;
- overflow: hidden;
- }
- .card-title {
- font-size: 17px;
- font-weight: 700;
- color: #ffffff;
- background-color: var(--chc-navy);
- padding: 10px 16px;
- }
- .card-subtitle {
- font-size: 14.5px;
- color: var(--chc-slate-body);
- padding: 8px 16px;
- font-style: italic;
- border-bottom: 1px solid #d1d5db;
- background-color: var(--chc-light-bg);
- }
- table {
- width: 100%;
- border-collapse: collapse;
- background-color: #ffffff;
- }
- th {
- font-size: 13px;
- font-weight: 700;
- color: var(--chc-navy);
- text-transform: uppercase;
- letter-spacing: 0.03em;
- padding: 9px 16px;
- text-align: left;
- border-bottom: 1.5px solid #d1d5db;
- background-color: #f1f5f9;
- }
- th.col-check, td.col-check {
- text-align: center;
- width: 95px;
- white-space: nowrap;
- }
- td {
- padding: 12px 16px;
- border-bottom: 1px solid #e2e8f0;
- font-size: 16px;
- color: var(--chc-slate-dark);
- vertical-align: middle;
- }
- td strong {
- color: var(--chc-navy);
- }
- tr:last-child td {
- border-bottom: none;
- }
- .sub-item {
- padding-left: 26px;
- font-size: 16px;
- color: var(--chc-slate-dark);
- }
- .sub-details {
- font-size: 14.5px;
- color: var(--chc-slate-body);
- margin-top: 4px;
- line-height: 1.45;
- }
- .header-row {
- background-color: #dbeafe !important;
- font-weight: 600;
- }
- input[type="checkbox"] {
- width: 19px;
- height: 19px;
- accent-color: var(--chc-navy);
- cursor: pointer;
- vertical-align: middle;
- }
- .data-input-table td {
- padding: 10px 16px;
- }
- .data-input-field {
- width: 100%;
- padding: 8px 10px;
- border: 1px solid #cbd5e1;
- border-radius: 5px;
- font-family: inherit;
- font-size: 16px;
- color: var(--chc-slate-dark);
- background-color: #ffffff;
- }
- .data-input-field::placeholder {
- color: #94a3b8;
- opacity: 1;
- }
- input[type="date"].data-input-field {
- cursor: pointer;
- }
- .data-input-field:focus {
- outline: none;
- border-color: var(--chc-navy);
- box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
- }
- textarea.data-input-field {
- resize: vertical;
- height: 64px;
- }
- .date-range-wrapper {
- display: flex;
- gap: 16px;
- align-items: stretch;
- }
- .date-field-group {
- flex: 1;
- display: flex;
- flex-direction: column;
- justify-content: space-between;
- text-align: center;
- }
- .date-field-label {
- font-size: 14px;
- color: var(--chc-slate-body);
- font-weight: 600;
- text-align: center;
- line-height: 1.35;
- min-height: 38px;
- display: flex;
- flex-direction: column;
- justify-content: center;
- align-items: center;
- margin-bottom: 4px;
- }
- .amber-callout {
- border: 2px solid #d97706;
- background-color: #fffbeb;
- color: #78350f;
- border-radius: 8px;
- padding: 14px 16px;
- margin-top: 18px;
- margin-bottom: 18px;
- font-size: 16px;
- line-height: 1.55;
- }
- .amber-callout-title {
- font-weight: 700;
- color: #92400e;
- margin-bottom: 4px;
- font-size: 16px;
- }
- .next-steps-container {
- border: 2px solid var(--chc-border);
- background-color: var(--chc-footer-bg);
- padding: 16px;
- border-radius: 8px;
- margin-top: 18px;
- margin-bottom: 18px;
- text-align: center;
- }
- .next-steps-title {
- font-size: 15px;
- font-weight: 700;
- text-transform: uppercase;
- color: var(--chc-navy);
- margin-bottom: 4px;
- letter-spacing: 0.05em;
- }
- .next-steps-subtitle {
- font-size: 15px;
- font-style: italic;
- color: var(--chc-slate-body);
- margin-bottom: 14px;
- }
- .button-grid {
- display: flex;
- gap: 14px;
- justify-content: space-between;
- }
- @media (max-width: 640px) {
- .button-grid {
- flex-direction: column;
- }
- .date-range-wrapper {
- flex-direction: column;
- gap: 12px;
- }
- .date-field-label {
- min-height: auto;
- }
- }
- .chc-button {
- flex: 1;
- background-color: var(--chc-green);
- color: #ffffff;
- border: none;
- border-radius: 6px;
- padding: 13px 16px;
- text-align: center;
- text-decoration: none;
- display: flex;
- flex-direction: column;
- justify-content: center;
- align-items: center;
- cursor: pointer;
- box-shadow: 0 2px 4px rgba(0,0,0,0.1);
- transition: opacity 0.2s ease;
- }
- .chc-button:hover {
- opacity: 0.92;
- }
- .chc-button:focus-visible,
- .action-download-btn:focus-visible,
- .reset-btn:focus-visible {
- outline: 3px solid var(--chc-navy);
- outline-offset: 2px;
- }
- .button-header {
- font-size: 17px;
- font-weight: 700;
- margin-bottom: 3px;
- }
- .button-sub {
- font-size: 15px;
- font-weight: 500;
- color: #ffffff;
- }
- .controls {
- display: flex;
- justify-content: space-between;
- align-items: center;
- flex-wrap: wrap;
- gap: 10px;
- margin-top: 14px;
- margin-bottom: 18px;
- font-size: 15px;
- color: var(--chc-slate-body);
- }
- .reset-btn {
- background: #ffffff;
- border: 1px solid #cbd5e1;
- color: #64748b;
- padding: 6px 12px;
- border-radius: 5px;
- cursor: pointer;
- font-size: 14px;
- font-family: inherit;
- }
- .reset-btn:hover {
- background: #fee2e2;
- color: #991b1b;
- border-color: #fca5a5;
- }
- .inline-link {
- color: var(--chc-navy);
- font-weight: 600;
- text-decoration: underline;
- }
- .legal-footer {
- text-align: center;
- font-size: 13px;
- color: var(--chc-slate-body);
- margin-top: 16px;
- }
- </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NHS CHC Claim Checklist - CHC Blueprint</title>
+  <style>
+    :root {
+      --chc-navy: #1E3A8A;
+      --chc-green: #188038;
+      --chc-light-bg: #EBF2FA;
+      --chc-border: #1E3A8A;
+      --chc-slate-dark: #1E293B;
+      --chc-slate-body: #334155;
+      --chc-footer-bg: #F3F4F6;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--chc-slate-dark);
+      line-height: 1.45;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 20px 32px 20px;
+      background-color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1 {
+      color: var(--chc-navy);
+      text-align: center;
+      margin: 0 0 4px 0;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .subtitle-main {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--chc-navy);
+      margin-bottom: 16px;
+    }
+    .download-bar {
+      text-align: center;
+      margin-bottom: 20px;
+      margin-top: 15px;
+    }
+    .action-download-btn {
+      background-color: var(--chc-navy);
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: opacity 0.2s ease;
+    }
+    .action-download-btn:hover {
+      opacity: 0.92;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid var(--chc-border);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .card {
+      border: 1.5px solid var(--chc-border);
+      border-radius: 8px;
+      background-color: var(--chc-light-bg);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--chc-navy);
+      padding: 10px 16px;
+    }
+    .card-subtitle {
+      font-size: 14.5px;
+      color: var(--chc-slate-body);
+      padding: 8px 16px;
+      font-style: italic;
+      border-bottom: 1px solid #d1d5db;
+      background-color: var(--chc-light-bg);
+    }
+    /* Validation Summary Banner */
+    .validation-banner {
+      display: none;
+      background-color: #fef2f2;
+      border-bottom: 1.5px solid #dc2626;
+      color: #991b1b;
+      padding: 10px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .validation-banner.visible {
+      display: block;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+    }
+    th {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--chc-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 9px 16px;
+      text-align: left;
+      border-bottom: 1.5px solid #d1d5db;
+      background-color: #f1f5f9;
+    }
+    th.col-check, td.col-check {
+      text-align: center;
+      width: 95px;
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 16px;
+      color: var(--chc-slate-dark);
+      vertical-align: middle;
+    }
+    td strong {
+      color: var(--chc-navy);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .sub-item {
+      padding-left: 26px;
+      font-size: 16px;
+      color: var(--chc-slate-dark);
+    }
+    .sub-details {
+      font-size: 14.5px;
+      color: var(--chc-slate-body);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .header-row {
+      background-color: #dbeafe !important;
+      font-weight: 600;
+    }
+    input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--chc-navy);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .data-input-table td {
+      padding: 10px 16px;
+      vertical-align: top;
+    }
+    .data-input-field {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--chc-slate-dark);
+      background-color: #ffffff;
+    }
+    .data-input-field::placeholder {
+      color: #94a3b8;
+      opacity: 1;
+    }
+    .data-input-field:focus {
+      outline: none;
+      border-color: var(--chc-navy);
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+    }
+    .data-input-field.input-invalid {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+    }
+    .data-input-field.input-invalid:focus {
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+    }
+    textarea.data-input-field {
+      resize: vertical;
+      height: 64px;
+    }
+    /* UK Date Input Wrapper & Calendar Picker Button */
+    .date-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .date-text-input {
+      padding-right: 38px;
+    }
+    .cal-btn {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      border-radius: 4px;
+    }
+    .cal-btn:hover {
+      color: var(--chc-navy);
+      background-color: #f1f5f9;
+    }
+    .cal-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    .hidden-date {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 2;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    .hidden-date::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .field-error {
+      color: #b91c1c;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-top: 5px;
+      display: none;
+      text-align: left;
+      line-height: 1.35;
+    }
+    .field-error.visible {
+      display: block;
+    }
+    .date-range-wrapper {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .date-field-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    .date-field-label {
+      font-size: 14px;
+      color: var(--chc-slate-body);
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.35;
+      min-height: 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    /* Inline Confirmation Bars */
+    .inline-confirm-bar {
+      display: none;
+      background-color: #fef2f2;
+      border: 1.5px solid #dc2626;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      color: #991b1b;
+      font-size: 14.5px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      text-align: left;
+    }
+    .inline-confirm-bar.visible {
+      display: flex;
+    }
+    .inline-confirm-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .confirm-yes-btn {
+      background-color: #b91c1c;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .confirm-yes-btn:hover {
+      opacity: 0.92;
+    }
+    .confirm-cancel-btn {
+      background-color: #ffffff;
+      color: var(--chc-slate-dark);
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .confirm-cancel-btn:hover {
+      background-color: #f1f5f9;
+    }
+    .amber-callout {
+      border: 2px solid #d97706;
+      background-color: #fffbeb;
+      color: #78350f;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      margin-bottom: 18px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .amber-callout-title {
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+    .next-steps-container {
+      border: 2px solid var(--chc-border);
+      background-color: var(--chc-footer-bg);
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .next-steps-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--chc-navy);
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+    .next-steps-subtitle {
+      font-size: 15px;
+      color: var(--chc-slate-body);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .button-grid {
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+    }
+    @media (max-width: 640px) {
+      .button-grid {
+        flex-direction: column;
+      }
+      .date-range-wrapper {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .date-field-label {
+        min-height: auto;
+      }
+    }
+    .chc-button {
+      flex: 1;
+      background-color: var(--chc-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 13px 16px;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: opacity 0.2s ease;
+    }
+    .chc-button:hover {
+      opacity: 0.92;
+    }
+    .chc-button:focus-visible,
+    .action-download-btn:focus-visible,
+    .reset-btn:focus-visible {
+      outline: 3px solid var(--chc-navy);
+      outline-offset: 2px;
+    }
+    .button-header {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .button-sub {
+      font-size: 15px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      color: var(--chc-slate-body);
+    }
+    .reset-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #64748b;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .reset-btn:hover {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+    .inline-link {
+      color: var(--chc-navy);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .legal-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--chc-slate-body);
+      margin-top: 16px;
+    }
+  </style>
 </head>
 <body>
 
-<h1>CHC Blueprint</h1>
-<div class="subtitle-main">NHS CHC &amp; PUPoC Claim Checklist (England &amp; Wales only)</div>
+  <h1>CHC Blueprint</h1>
+  <div class="subtitle-main">NHS CHC &amp; PUPoC Claim Checklist (England &amp; Wales only)</div>
 
-<div class="download-bar">
- <button type="button" class="action-download-btn" onclick="downloadProgress()">Download Checklist</button>
-</div>
+  <div class="download-bar">
+    <button type="button" class="action-download-btn" onclick="requestDownloadProgress('top')">Download Checklist</button>
+    <div id="downloadConfirmTop" class="inline-confirm-bar" role="alert">
+      <span>One or more details in Claimant Details have validation errors highlighted in red. Do you still want to download the checklist?</span>
+      <div class="inline-confirm-actions">
+        <button type="button" class="confirm-yes-btn" onclick="executeDownloadProgress()">Yes, Download Anyway</button>
+        <button type="button" class="confirm-cancel-btn" onclick="hideDownloadConfirms()">Cancel</button>
+      </div>
+    </div>
+  </div>
 
-<div class="container">
- <!-- Checklist Card 0: Common Claimant Data -->
- <div class="card">
- <div class="card-title">Claimant Details (Master Log)</div>
- <div class="card-subtitle">Fill in these details once and refer back when needed.</div>
- <table class="data-input-table">
- <tbody>
- <tr>
- <td style="width: 36%; font-weight: 600;">Claimant Name</td>
- <td><input type="text" id="data_name" class="data-input-field" placeholder="Enter full name"></td>
- </tr>
- <tr>
- <td style="font-weight: 600;">Date of Birth</td>
- <td><input type="date" id="data_dob" class="data-input-field" min="1900-01-01"></td>
- </tr>
- <tr>
- <td style="font-weight: 600;">NHS Number</td>
- <td><input type="text" id="data_nhs" class="data-input-field" placeholder="123 456 7890"></td>
- </tr>
- <tr>
- <td style="font-weight: 600;">Addresses &amp; Postcodes for Period of Claim</td>
- <td><textarea id="data_address" class="data-input-field" placeholder="Enter care home or residential address history"></textarea></td>
- </tr>
- <tr>
- <td style="font-weight: 600;">Claim Period</td>
- <td>
- <div class="date-range-wrapper">
- <div class="date-field-group">
- <span class="date-field-label">
- Claim Start Date
- </span>
- <input type="date" id="data_start_date" class="data-input-field" min="2012-04-01">
- </div>
- <div class="date-field-group">
- <span class="date-field-label">
- Claim End Date
- <span style="font-weight: normal; font-size: 13px; color: #64748b;">(Date of Death if applicable)</span>
- </span>
- <input type="date" id="data_end_date" class="data-input-field" min="2012-04-01">
- </div>
- </div>
- </td>
- </tr>
- </tbody>
- </table>
- </div>
+  <div class="container">
+    <!-- Checklist Card 0: Common Claimant Data -->
+    <div class="card">
+      <div class="card-title">Claimant Details (Master Log)</div>
+      <div class="card-subtitle">Fill in these details once and refer back when needed.</div>
+      <div id="validationBanner" class="validation-banner" role="alert"></div>
+      <table class="data-input-table">
+        <tbody>
+          <tr>
+            <td style="width: 36%; font-weight: 600; padding-top: 18px;">Claimant Name</td>
+            <td><input type="text" id="data_name" class="data-input-field" placeholder="Enter full name"></td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; padding-top: 18px;">Date of Birth</td>
+            <td>
+              <div class="date-input-wrapper">
+                <input type="text" id="data_dob" class="data-input-field date-text-input" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" autocomplete="off">
+                <button type="button" class="cal-btn" data-target="data_dob" title="Choose date from calendar" aria-label="Choose date from calendar">
+                  <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
+                </button>
+                <input type="date" id="hidden_data_dob" class="hidden-date" min="1900-01-01" tabindex="-1">
+              </div>
+              <div id="error_data_dob" class="field-error" role="alert"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; padding-top: 18px;">NHS Number</td>
+            <td>
+              <input type="text" id="data_nhs" class="data-input-field" placeholder="123 456 7890" maxlength="12" inputmode="numeric" autocomplete="off">
+              <div id="error_data_nhs" class="field-error" role="alert"></div>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; padding-top: 18px;">Addresses &amp; Postcodes for Period of Claim</td>
+            <td><textarea id="data_address" class="data-input-field" placeholder="Enter care home or residential address history"></textarea></td>
+          </tr>
+          <tr>
+            <td style="font-weight: 600; padding-top: 18px;">Claim Period</td>
+            <td>
+              <div class="date-range-wrapper">
+                <div class="date-field-group">
+                  <span class="date-field-label">Claim Start Date</span>
+                  <div class="date-input-wrapper">
+                    <input type="text" id="data_start_date" class="data-input-field date-text-input" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" autocomplete="off">
+                    <button type="button" class="cal-btn" data-target="data_start_date" title="Choose date from calendar" aria-label="Choose date from calendar">
+                      <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
+                    </button>
+                    <input type="date" id="hidden_data_start_date" class="hidden-date" min="2012-04-01" tabindex="-1">
+                  </div>
+                  <div id="error_data_start_date" class="field-error" role="alert"></div>
+                </div>
+                <div class="date-field-group">
+                  <span class="date-field-label">
+                    Claim End Date
+                    <span style="font-weight: normal; font-size: 13px; color: #64748b;">(Date of Death if applicable)</span>
+                  </span>
+                  <div class="date-input-wrapper">
+                    <input type="text" id="data_end_date" class="data-input-field date-text-input" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" autocomplete="off">
+                    <button type="button" class="cal-btn" data-target="data_end_date" title="Choose date from calendar" aria-label="Choose date from calendar">
+                      <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
+                    </button>
+                    <input type="date" id="hidden_data_end_date" class="hidden-date" min="2012-04-01" tabindex="-1">
+                  </div>
+                  <div id="error_data_end_date" class="field-error" role="alert"></div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
- <!-- Checklist Card 1: Authority to Act -->
- <div class="card authority-section">
- <div class="card-title">1. Authority to Act</div>
- <div class="card-subtitle">Establish your legal authority to access records and manage the claim.</div>
- <table>
- <thead>
- <tr>
- <th>Requirement</th>
- <th class="col-check">Got It?</th>
- </tr>
- </thead>
- <tbody>
- <tr class="header-row">
- <td><strong>Authority To Act:</strong> <span style="color: var(--chc-slate-body); font-weight: normal;">(Need 1 of these 4)</span></td>
- <td class="col-check"></td>
- </tr>
- <tr><td class="sub-item">Signed Letter of Authority from Claimant (if living, where they have capacity)</td><td class="col-check"><input type="checkbox" id="chk_24"></td></tr>
- <tr><td class="sub-item">Power of Attorney Finance or Health (if living)</td><td class="col-check"><input type="checkbox" id="chk_7"></td></tr>
- <tr><td class="sub-item">Will &amp; Proof Of Executorship (if deceased)</td><td class="col-check"><input type="checkbox" id="chk_8"></td></tr>
- <tr><td class="sub-item">Letter of Authority from Estate (if deceased) if not Executor</td><td class="col-check"><input type="checkbox" id="chk_9"></td></tr>
- </tbody>
- </table>
- </div>
+    <!-- Checklist Card 1: Authority to Act -->
+    <div class="card authority-section">
+      <div class="card-title">1. Authority to Act</div>
+      <div class="card-subtitle">Establish your legal authority to access records and manage the claim.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th class="col-check">Got It?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="header-row">
+            <td><strong>Authority To Act:</strong> <span style="color: var(--chc-slate-body); font-weight: normal;">(Need 1 of these 4)</span></td>
+            <td class="col-check"></td>
+          </tr>
+          <tr><td class="sub-item">Signed Letter of Authority from Claimant (if living, where they have capacity)</td><td class="col-check"><input type="checkbox" id="chk_24"></td></tr>
+          <tr><td class="sub-item">Power of Attorney Finance or Health (if living)</td><td class="col-check"><input type="checkbox" id="chk_7"></td></tr>
+          <tr><td class="sub-item">Will &amp; Proof Of Executorship (if deceased)</td><td class="col-check"><input type="checkbox" id="chk_8"></td></tr>
+          <tr><td class="sub-item">Letter of Authority from Estate (if deceased) if not Executor</td><td class="col-check"><input type="checkbox" id="chk_9"></td></tr>
+        </tbody>
+      </table>
+    </div>
 
- <!-- Checklist Card 2: Absolute Minimum -->
- <div class="card">
- <div class="card-title">2. Absolute Minimum</div>
- <div class="card-subtitle">The vital information providers and what's needed.</div>
- <table>
- <thead>
- <tr>
- <th>Requirement</th>
- <th class="col-check">Got It?</th>
- </tr>
- </thead>
- <tbody>
- <tr>
- <td>
- <strong>GP Practice Manager</strong>
- <div class="sub-details">Full medical records, summary care records, historical consultations &amp; GP notes.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_10"></td>
- </tr>
- <tr>
- <td>
- <strong>Care Home Manager / Care Agency</strong>
- <div class="sub-details">Care plans, daily logs, eMAR, falls diaries, risk assessments, Waterlow/MUST &amp; cost statements.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_11"></td>
- </tr>
- </tbody>
- </table>
- </div>
+    <!-- Checklist Card 2: Absolute Minimum -->
+    <div class="card">
+      <div class="card-title">2. Absolute Minimum</div>
+      <div class="card-subtitle">The vital information providers and what's needed.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th class="col-check">Got It?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>GP Practice Manager</strong>
+              <div class="sub-details">Full medical records, summary care records, historical consultations &amp; GP notes.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_10"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Care Home Manager / Care Agency</strong>
+              <div class="sub-details">Care plans, daily logs, eMAR, falls diaries, risk assessments, Waterlow/MUST &amp; cost statements.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_11"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
- <!-- Amber Callout: Encourage checking Sections 3 & 4 -->
- <div class="amber-callout">
- <div class="amber-callout-title">Important: Keep Scrolling for Sections 3 &amp; 4</div>
- GP and care home records are the minimum needed to start, but the more supporting evidence you gather from the extra providers below (such as district nursing, hospital discharge summaries, and social care files), the stronger your claim will be. Check Sections 3 and 4 before sending your requests.
- </div>
+    <!-- Amber Callout: Encourage checking Sections 3 & 4 -->
+    <div class="amber-callout">
+      <div class="amber-callout-title">Important: Keep Scrolling for Sections 3 &amp; 4</div>
+      GP and care home records are the minimum needed to start, but the more supporting evidence you gather from the extra providers below (such as district nursing, hospital discharge summaries, and social care files), the stronger your claim will be. Check Sections 3 and 4 before sending your requests.
+    </div>
 
- <!-- Mid-Page Call to Action Box -->
- <div class="next-steps-container">
- <div class="next-steps-title">Missing Authority and/or Records?</div>
- <div class="next-steps-subtitle">Get the Letter of Authority and statutory GP &amp; care home request letters in one pack.</div>
- <div class="button-grid">
- <a href="https://chcblueprint.co.uk" class="chc-button">
- <span class="button-header">Get Template Pack</span>
- <span class="button-sub">Instant Access (£49)</span>
- </a>
- <a href="https://chcblueprint.co.uk" class="chc-button">
- <span class="button-header">Want It Checked?</span>
- <span class="button-sub">Full Record Audit (£249)</span>
- </a>
- </div>
- </div>
+    <!-- Mid-Page Call to Action Box -->
+    <div class="next-steps-container">
+      <div class="next-steps-title">Don't Get Fobbed Off With Summaries</div>
+      <div class="next-steps-subtitle">Ask casually and GPs often send a 2-page summary while care homes send a basic care plan, leaving out the daily logs, eMAR charts, and free-text notes a CHC claim actually depends on. Our Get the Records (£49) pack gives you the exact UK GDPR and AHRA wording, authority forms, and escalation letters to force full, unredacted PDFs within legal deadlines.</div>
+      <div class="button-grid">
+        <a href="https://payhip.com/b/Wiucw" target="_blank" rel="noopener" class="chc-button">
+          <span class="button-header">Get Template Pack</span>
+          <span class="button-sub">Instant Access (£49)</span>
+        </a>
+        <a href="https://buy.stripe.com/fZufZh0Rv7h405r6U3bfO00" target="_blank" rel="noopener" class="chc-button">
+          <span class="button-header">Want It Checked?</span>
+          <span class="button-sub">Full Record Audit (£249)</span>
+        </a>
+      </div>
+    </div>
 
- <!-- Checklist Card 3: Extended Core Providers -->
- <div class="card">
- <div class="card-title">3. Additional Care Providers</div>
- <div class="card-subtitle">GP and care home records are the minimum needed to start, though the more supporting evidence you can gather from these providers, the stronger your claim will be.</div>
- <table>
- <thead>
- <tr>
- <th>Requirement</th>
- <th class="col-check">Got It?</th>
- </tr>
- </thead>
- <tbody>
- <tr>
- <td>
- <strong>Local Authority / Social Services</strong>
- <div class="sub-details">Social care assessments, financial contribution records, social work notes &amp; safeguarding files.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_12"></td>
- </tr>
- <tr>
- <td>
- <strong>Community Health / District Nursing</strong>
- <div class="sub-details">District nursing notes, tissue viability/wound assessments, occupational therapy &amp; continence notes.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_13"></td>
- </tr>
- <tr>
- <td>
- <strong>Integrated Care Board (ICB)</strong>
- <div class="sub-details">Previous DST assessments, MDT meeting notes &amp; formal checklist refusal documentation.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_14"></td>
- </tr>
- <tr>
- <td>
- <strong>Hospital Inpatient &amp; Outpatient Services</strong>
- <div class="sub-details">Discharge summaries, inpatient notes, A&amp;E attendances &amp; specialist outpatient clinic letters.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_15"></td>
- </tr>
- </tbody>
- </table>
- </div>
+    <!-- Checklist Card 3: Extended Core Providers -->
+    <div class="card">
+      <div class="card-title">3. Additional Care Providers</div>
+      <div class="card-subtitle">GP and care home records are the minimum needed to start, though the more supporting evidence you can gather from these providers, the stronger your claim will be.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th class="col-check">Got It?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Local Authority / Social Services</strong>
+              <div class="sub-details">Social care assessments, financial contribution records, social work notes &amp; safeguarding files.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_12"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Community Health / District Nursing</strong>
+              <div class="sub-details">District nursing notes, tissue viability/wound assessments, occupational therapy &amp; continence notes.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_13"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Integrated Care Board (ICB)</strong>
+              <div class="sub-details">Previous DST assessments, MDT meeting notes &amp; formal checklist refusal documentation.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_14"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Hospital Inpatient &amp; Outpatient Services</strong>
+              <div class="sub-details">Discharge summaries, inpatient notes, A&amp;E attendances &amp; specialist outpatient clinic letters.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_15"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
- <!-- Checklist Card 4: Specialist Providers & Supporting Evidence -->
- <div class="card">
- <div class="card-title">4. Specialist Care Providers &amp; Additional Evidence</div>
- <div class="card-subtitle">Additional specialist clinical records and benefit award notices (add if applicable).</div>
- <table>
- <thead>
- <tr>
- <th>Requirement</th>
- <th class="col-check">Got It?</th>
- </tr>
- </thead>
- <tbody>
- <tr>
- <td>
- <strong>NHS Mental Health Trust</strong>
- <div class="sub-details">MHA detention docs, psychiatric assessments, CPA reviews, Section 117 plans &amp; tribunal records.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_16"></td>
- </tr>
- <tr>
- <td>
- <strong>NHS Memory Clinic / Older Adult Services</strong>
- <div class="sub-details">Cognitive assessments, ACE/MMSE sheets, diagnosis records &amp; consultant letters.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_17"></td>
- </tr>
- <tr>
- <td>
- <strong>NHS Community Falls Prevention Service</strong>
- <div class="sub-details">Falls &amp; balance assessments, bone health screening &amp; environmental safety reports.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_18"></td>
- </tr>
- <tr>
- <td>
- <strong>Hospice / Palliative Care Provider</strong>
- <div class="sub-details">Inpatient notes, palliative MDT reviews, end-of-life pathways &amp; symptom control charts.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_19"></td>
- </tr>
- <tr>
- <td>
- <strong>Community Dental / Special Care Dental</strong>
- <div class="sub-details">Dental health assessments, domiciliary visit notes &amp; records of oral pain or infection.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_20"></td>
- </tr>
- <tr>
- <td>
- <strong>Optometry / Ophthalmology Providers</strong>
- <div class="sub-details">Sight test records, visual acuity assessments &amp; specialist ophthalmology clinic notes.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_21"></td>
- </tr>
- <tr>
- <td>
- <strong>Deprivation of Liberty Safeguards (DoLS) Records</strong>
- <div class="sub-details">DoLS authorisation forms, best interests &amp; mental capacity assessments.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_22"></td>
- </tr>
- <tr>
- <td>
- <strong>DWP Attendance Allowance &amp; Carer's Allowance Records</strong>
- <div class="sub-details">Benefit award notices, care component assessments, and historical correspondence.</div>
- </td>
- <td class="col-check"><input type="checkbox" id="chk_23"></td>
- </tr>
- </tbody>
- </table>
- </div>
+    <!-- Checklist Card 4: Specialist Providers & Supporting Evidence -->
+    <div class="card">
+      <div class="card-title">4. Specialist Care Providers &amp; Additional Evidence</div>
+      <div class="card-subtitle">Additional specialist clinical records and benefit award notices (add if applicable).</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th class="col-check">Got It?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>NHS Mental Health Trust</strong>
+              <div class="sub-details">MHA detention docs, psychiatric assessments, CPA reviews, Section 117 plans &amp; tribunal records.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_16"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>NHS Memory Clinic / Older Adult Services</strong>
+              <div class="sub-details">Cognitive assessments, ACE/MMSE sheets, diagnosis records &amp; consultant letters.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_17"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>NHS Community Falls Prevention Service</strong>
+              <div class="sub-details">Falls &amp; balance assessments, bone health screening &amp; environmental safety reports.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_18"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Hospice / Palliative Care Provider</strong>
+              <div class="sub-details">Inpatient notes, palliative MDT reviews, end-of-life pathways &amp; symptom control charts.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_19"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Community Dental / Special Care Dental</strong>
+              <div class="sub-details">Dental health assessments, domiciliary visit notes &amp; records of oral pain or infection.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_20"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Optometry / Ophthalmology Providers</strong>
+              <div class="sub-details">Sight test records, visual acuity assessments &amp; specialist ophthalmology clinic notes.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_21"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Deprivation of Liberty Safeguards (DoLS) Records</strong>
+              <div class="sub-details">DoLS authorisation forms, best interests &amp; mental capacity assessments.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_22"></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>DWP Attendance Allowance &amp; Carer's Allowance Records</strong>
+              <div class="sub-details">Benefit award notices, care component assessments, and historical correspondence.</div>
+            </td>
+            <td class="col-check"><input type="checkbox" id="chk_23"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
- <!-- Checklist Controls -->
- <div class="controls">
- <span>Progress saves automatically on this device.</span>
- <button type="button" class="reset-btn" onclick="resetChecklist()">Reset Form &amp; Ticks</button>
- </div>
+    <!-- Checklist Controls -->
+    <div class="controls">
+      <span>Progress saves automatically on this device.</span>
+      <button type="button" class="reset-btn" onclick="showResetConfirm()">Reset Form &amp; Ticks</button>
+    </div>
 
- <!-- Bottom Call to Action Box -->
- <div class="next-steps-container">
- <div class="next-steps-title">Ready to take the next step?</div>
- <div class="next-steps-subtitle">Bought the Template Pack (£49)? We credit your £49 back if you upgrade to an Audit (£249).</div>
- <div class="button-grid">
- <a href="https://chcblueprint.co.uk" class="chc-button">
- <span class="button-header">Need Records?</span>
- <span class="button-sub">Get the Template Pack (£49)</span>
- </a>
- <a href="https://chcblueprint.co.uk" class="chc-button">
- <span class="button-header">Got Everything?</span>
- <span class="button-sub">Audit the Records (£249)</span>
- </a>
- </div>
- </div>
+    <div id="resetConfirmBar" class="inline-confirm-bar" role="alert">
+      <span>Are you sure you want to clear all data fields and ticked boxes?</span>
+      <div class="inline-confirm-actions">
+        <button type="button" class="confirm-yes-btn" onclick="executeResetChecklist()">Yes, Clear Everything</button>
+        <button type="button" class="confirm-cancel-btn" onclick="hideResetConfirm()">Cancel</button>
+      </div>
+    </div>
 
- <!-- Bottom Matching Centered Download Button -->
- <div class="download-bar" style="margin-bottom: 0;">
- <button type="button" class="action-download-btn" onclick="downloadProgress()">Download Checklist</button>
- </div>
+    <!-- Bottom Call to Action Box -->
+    <div class="next-steps-container">
+      <div class="next-steps-title">Ready to take the next step?</div>
+      <div class="next-steps-subtitle">Need complete, audit-ready records? Start with the £49 template pack. Already hold full GP, care home, and clinical PDFs? Send them in for an independent viability check.</div>
+      <div class="button-grid">
+        <a href="https://payhip.com/b/Wiucw" target="_blank" rel="noopener" class="chc-button">
+          <span class="button-header">Need Records?</span>
+          <span class="button-sub">Get the Template Pack (£49)</span>
+        </a>
+        <a href="https://buy.stripe.com/fZufZh0Rv7h405r6U3bfO00" target="_blank" rel="noopener" class="chc-button">
+          <span class="button-header">Got Everything?</span>
+          <span class="button-sub">Audit the Records (£249)</span>
+        </a>
+      </div>
+    </div>
 
- <div class="legal-footer">
- &copy; 2026 CROWDROP LTD (trading as CHC Blueprint) &bull; England &amp; Wales only &bull; <a href="privacy.html" class="inline-link">Privacy Policy</a> &bull; <a href="terms.html" class="inline-link">Terms of Service</a>
- </div>
-</div>
+    <!-- Bottom Matching Centered Download Button -->
+    <div class="download-bar" style="margin-bottom: 0;">
+      <button type="button" class="action-download-btn" onclick="requestDownloadProgress('bottom')">Download Checklist</button>
+      <div id="downloadConfirmBottom" class="inline-confirm-bar" role="alert">
+        <span>One or more details in Claimant Details have validation errors highlighted in red. Do you still want to download the checklist?</span>
+        <div class="inline-confirm-actions">
+          <button type="button" class="confirm-yes-btn" onclick="executeDownloadProgress()">Yes, Download Anyway</button>
+          <button type="button" class="confirm-cancel-btn" onclick="hideDownloadConfirms()">Cancel</button>
+        </div>
+      </div>
+    </div>
 
-<script>
- document.addEventListener("DOMContentLoaded", () => {
- // Automatically set max DOB to exactly 18 years ago today
- const today = new Date();
- const eighteenYearsAgo = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
- const yyyyDob = eighteenYearsAgo.getFullYear();
- let mmDob = eighteenYearsAgo.getMonth() + 1;
- let ddDob = eighteenYearsAgo.getDate();
- if (mmDob < 10) mmDob = '0' + mmDob;
- if (ddDob < 10) ddDob = '0' + ddDob;
- document.getElementById('data_dob').max = `${yyyyDob}-${mmDob}-${ddDob}`;
+    <div class="legal-footer">
+      &copy; 2026 CROWDROP LTD (trading as CHC Blueprint) &bull; England &amp; Wales only &bull; <a href="https://blackcrowman.github.io/chc-docs/privacy.html" target="_blank" rel="noopener" class="inline-link">Privacy Policy</a> &bull; <a href="https://blackcrowman.github.io/chc-docs/terms.html" target="_blank" rel="noopener" class="inline-link">Terms of Service</a>
+    </div>
+  </div>
 
- // Automatically set max claim start date to today's date
- const yyyyToday = today.getFullYear();
- let mmToday = today.getMonth() + 1;
- let ddToday = today.getDate();
- if (mmToday < 10) mmToday = '0' + mmToday;
- if (ddToday < 10) ddToday = '0' + ddToday;
- document.getElementById('data_start_date').max = `${yyyyToday}-${mmToday}-${ddToday}`;
+  <script>
+    const DATE_FIELD_IDS = ['data_dob', 'data_start_date', 'data_end_date'];
 
- // Handle Checkboxes
- const checkboxes = document.querySelectorAll('input[type="checkbox"]');
- checkboxes.forEach(chk => {
- const savedState = localStorage.getItem(chk.id) || sessionStorage.getItem(chk.id);
- if (savedState === "true") {
- chk.checked = true;
- }
- chk.addEventListener("change", () => {
- try {
- localStorage.setItem(chk.id, chk.checked);
- } catch (e) {
- sessionStorage.setItem(chk.id, chk.checked);
- }
- });
- });
+    // Storage helpers with sessionStorage fallback
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {
+        try { sessionStorage.setItem(key, value); } catch (err) {}
+      }
+    }
 
- // Handle Text Inputs, Date Inputs & Textareas
- const inputs = document.querySelectorAll('input[type="text"], input[type="date"], textarea');
- inputs.forEach(input => {
- const savedValue = localStorage.getItem(input.id) || sessionStorage.getItem(input.id);
- if (savedValue !== null) {
- input.value = savedValue;
- }
- input.addEventListener("input", () => {
- try {
- localStorage.setItem(input.id, input.value);
- } catch (e) {
- sessionStorage.setItem(input.id, input.value);
- }
- });
- input.addEventListener("change", () => {
- try {
- localStorage.setItem(input.id, input.value);
- } catch (e) {
- sessionStorage.setItem(input.id, input.value);
- }
- });
- });
- });
+    function loadStorage(key) {
+      try {
+        const val = localStorage.getItem(key);
+        if (val !== null) return val;
+      } catch (e) {}
+      try {
+        return sessionStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
 
- function downloadProgress() {
- const checkboxes = document.querySelectorAll('input[type="checkbox"]');
- checkboxes.forEach(chk => {
- if (chk.checked) {
- chk.setAttribute('checked', 'checked');
- } else {
- chk.removeAttribute('checked');
- }
- });
+    function removeStorage(key) {
+      try { localStorage.removeItem(key); } catch (e) {}
+      try { sessionStorage.removeItem(key); } catch (e) {}
+    }
 
- const inputs = document.querySelectorAll('input[type="text"], input[type="date"], textarea');
- inputs.forEach(inp => {
- inp.setAttribute('value', inp.value);
- if (inp.tagName.toLowerCase() === 'textarea') {
- inp.textContent = inp.value;
- }
- });
+    // Date formatting & parsing helpers
+    function toISODateString(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
- const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
- const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
- const url = URL.createObjectURL(blob);
- const a = document.createElement('a');
- a.href = url;
- a.download = 'chc-claim-checklist.html';
- document.body.appendChild(a);
- a.click();
- document.body.removeChild(a);
- URL.revokeObjectURL(url);
- }
+    function isoToUK(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
 
- function resetChecklist() {
- if (confirm("Are you sure you want to clear all data fields and ticked boxes?")) {
- const checkboxes = document.querySelectorAll('input[type="checkbox"]');
- checkboxes.forEach(chk => {
- chk.checked = false;
- chk.removeAttribute('checked');
- localStorage.removeItem(chk.id);
- sessionStorage.removeItem(chk.id);
- });
+    function parseUKDate(ukStr) {
+      if (!ukStr || !/^\d{2}\/\d{2}\/\d{4}$/.test(ukStr)) return null;
+      const [ddStr, mmStr, yyyyStr] = ukStr.split('/');
+      const dd = parseInt(ddStr, 10);
+      const mm = parseInt(mmStr, 10);
+      const yyyy = parseInt(yyyyStr, 10);
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+      const dateObj = new Date(yyyy, mm - 1, dd);
+      if (
+        dateObj.getFullYear() !== yyyy ||
+        dateObj.getMonth() !== mm - 1 ||
+        dateObj.getDate() !== dd
+      ) {
+        return null;
+      }
+      dateObj.setHours(0, 0, 0, 0);
+      return dateObj;
+    }
 
- const inputs = document.querySelectorAll('input[type="text"], input[type="date"], textarea');
- inputs.forEach(inp => {
- inp.value = '';
- inp.removeAttribute('value');
- if (inp.tagName.toLowerCase() === 'textarea') {
- inp.textContent = '';
- }
- localStorage.removeItem(inp.id);
- sessionStorage.removeItem(inp.id);
- });
- }
- }
-</script>
+    function getTodayDate() {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      return now;
+    }
+
+    function getEighteenYearsAgoDate() {
+      const today = getTodayDate();
+      const d = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    // Format digits into DD/MM/YYYY while allowing clean backspace
+    function formatDateDigits(rawValue) {
+      const digits = rawValue.replace(/\D/g, '').slice(0, 8);
+      if (digits.length > 4) {
+        return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+      }
+      if (digits.length > 2) {
+        return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      }
+      return digits;
+    }
+
+    // Format digits into XXX XXX XXXX for UK NHS Number
+    function formatNHSDigits(rawValue) {
+      const digits = rawValue.replace(/\D/g, '').slice(0, 10);
+      if (digits.length > 6) {
+        return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+      }
+      if (digits.length > 3) {
+        return `${digits.slice(0, 3)} ${digits.slice(3)}`;
+      }
+      return digits;
+    }
+
+    // Official UK NHS Number Modulus 11 check digit validation
+    function isValidNHSNumber(digitsOnly) {
+      if (!/^\d{10}$/.test(digitsOnly)) return false;
+      let sum = 0;
+      for (let i = 0; i < 9; i++) {
+        sum += parseInt(digitsOnly[i], 10) * (10 - i);
+      }
+      const rem = sum % 11;
+      let checkDigit = 11 - rem;
+      if (checkDigit === 11) checkDigit = 0;
+      if (checkDigit === 10) return false;
+      return checkDigit === parseInt(digitsOnly[9], 10);
+    }
+
+    // Update min/max bounds on hidden native date pickers
+    function updateHiddenDateBounds() {
+      const todayISO = toISODateString(getTodayDate());
+      const dobMaxISO = toISODateString(getEighteenYearsAgoDate());
+
+      const hiddenDob = document.getElementById('hidden_data_dob');
+      const hiddenStart = document.getElementById('hidden_data_start_date');
+      const hiddenEnd = document.getElementById('hidden_data_end_date');
+
+      if (hiddenDob) {
+        hiddenDob.min = '1900-01-01';
+        hiddenDob.max = dobMaxISO;
+      }
+      if (hiddenStart) {
+        hiddenStart.min = '2012-04-01';
+        hiddenStart.max = todayISO;
+      }
+      if (hiddenEnd) {
+        const startVal = document.getElementById('data_start_date').value.trim();
+        const startObj = parseUKDate(startVal);
+        const minStartBound = new Date(2012, 3, 1);
+        const today = getTodayDate();
+        if (startObj && startObj >= minStartBound && startObj <= today) {
+          hiddenEnd.min = toISODateString(startObj);
+        } else {
+          hiddenEnd.min = '2012-04-01';
+        }
+        hiddenEnd.max = todayISO;
+      }
+    }
+
+    // Sync text input value to hidden date picker
+    function syncHiddenDate(fieldId) {
+      const textEl = document.getElementById(fieldId);
+      const hiddenEl = document.getElementById('hidden_' + fieldId);
+      if (!textEl || !hiddenEl) return;
+      const parsed = parseUKDate(textEl.value.trim());
+      hiddenEl.value = parsed ? toISODateString(parsed) : '';
+    }
+
+    function setFieldError(fieldId, message) {
+      const inputEl = document.getElementById(fieldId);
+      const errEl = document.getElementById('error_' + fieldId);
+      if (!inputEl || !errEl) return;
+      if (message) {
+        inputEl.classList.add('input-invalid');
+        errEl.textContent = message;
+        errEl.classList.add('visible');
+      } else {
+        inputEl.classList.remove('input-invalid');
+        errEl.textContent = '';
+        errEl.classList.remove('visible');
+      }
+    }
+
+    // Validate all Claimant Details fields
+    function validateAllFields(forcePartial = false) {
+      const today = getTodayDate();
+      const eighteenYearsAgo = getEighteenYearsAgoDate();
+      const minDob = new Date(1900, 0, 1);
+      const minChcDate = new Date(2012, 3, 1);
+
+      const dobVal = document.getElementById('data_dob').value.trim();
+      const nhsVal = document.getElementById('data_nhs').value.trim();
+      const startVal = document.getElementById('data_start_date').value.trim();
+      const endVal = document.getElementById('data_end_date').value.trim();
+
+      let dobObj = null;
+      let startObj = null;
+      let errorCount = 0;
+
+      // 1. Date of Birth
+      let dobError = '';
+      if (dobVal.length > 0) {
+        if (dobVal.length < 10) {
+          if (forcePartial) dobError = 'Enter a complete Date of Birth in DD/MM/YYYY format.';
+        } else {
+          dobObj = parseUKDate(dobVal);
+          if (!dobObj) {
+            dobError = 'Enter a real calendar date in DD/MM/YYYY format.';
+          } else if (dobObj < minDob) {
+            dobError = 'Date of Birth must be on or after 01/01/1900.';
+            dobObj = null;
+          } else if (dobObj > eighteenYearsAgo) {
+            dobError = 'Claimant must be aged 18 or over for adult NHS CHC.';
+            dobObj = null;
+          }
+        }
+      }
+      setFieldError('data_dob', dobError);
+      if (dobError) errorCount++;
+
+      // 2. NHS Number
+      let nhsError = '';
+      if (nhsVal.length > 0) {
+        const digits = nhsVal.replace(/\D/g, '');
+        if (digits.length < 10) {
+          if (forcePartial) nhsError = 'Enter a valid 10-digit NHS Number (e.g. 485 777 3456).';
+        } else if (!isValidNHSNumber(digits)) {
+          nhsError = 'That NHS Number is not valid (check digit failed). Please check for a typing mistake.';
+        }
+      }
+      setFieldError('data_nhs', nhsError);
+      if (nhsError) errorCount++;
+
+      // 3. Claim Start Date
+      let startError = '';
+      if (startVal.length > 0) {
+        if (startVal.length < 10) {
+          if (forcePartial) startError = 'Enter a complete Claim Start Date in DD/MM/YYYY format.';
+        } else {
+          startObj = parseUKDate(startVal);
+          if (!startObj) {
+            startError = 'Enter a real calendar date in DD/MM/YYYY format.';
+          } else if (startObj < minChcDate) {
+            startError = 'Historic CHC claims in England can only be considered from 01/04/2012 onwards.';
+            startObj = null;
+          } else if (startObj > today) {
+            startError = 'Claim Start Date cannot be in the future.';
+            startObj = null;
+          } else if (dobObj && startObj < dobObj) {
+            startError = 'Claim Start Date cannot be earlier than Date of Birth.';
+            startObj = null;
+          }
+        }
+      }
+      setFieldError('data_start_date', startError);
+      if (startError) errorCount++;
+
+      // 4. Claim End Date
+      let endError = '';
+      if (endVal.length > 0) {
+        if (endVal.length < 10) {
+          if (forcePartial) endError = 'Enter a complete Claim End Date in DD/MM/YYYY format.';
+        } else {
+          const endObj = parseUKDate(endVal);
+          if (!endObj) {
+            endError = 'Enter a real calendar date in DD/MM/YYYY format.';
+          } else if (endObj < minChcDate) {
+            endError = 'Claim End Date cannot be earlier than 01/04/2012.';
+          } else if (endObj > today) {
+            endError = 'Claim End Date cannot be in the future.';
+          } else if (startObj && endObj < startObj) {
+            endError = 'Claim End Date cannot be earlier than Claim Start Date.';
+          } else if (dobObj && endObj < dobObj) {
+            endError = 'Claim End Date cannot be earlier than Date of Birth.';
+          }
+        }
+      }
+      setFieldError('data_end_date', endError);
+      if (endError) errorCount++;
+
+      updateHiddenDateBounds();
+
+      // Update summary banner
+      const banner = document.getElementById('validationBanner');
+      if (errorCount > 0) {
+        const label = errorCount === 1 ? '1 highlighted field' : `${errorCount} highlighted fields`;
+        banner.textContent = `Please check ${label} below before saving or copying your details.`;
+        banner.classList.add('visible');
+      } else {
+        banner.textContent = '';
+        banner.classList.remove('visible');
+        hideDownloadConfirms();
+      }
+
+      return errorCount;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateHiddenDateBounds();
+
+      // Restore checkboxes
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(chk => {
+        const savedState = loadStorage(chk.id);
+        if (savedState === "true") {
+          chk.checked = true;
+        }
+        chk.addEventListener("change", () => {
+          saveStorage(chk.id, chk.checked);
+        });
+      });
+
+      // Restore plain text & textarea inputs
+      ['data_name', 'data_address'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const saved = loadStorage(id);
+        if (saved !== null) el.value = saved;
+        el.addEventListener('input', () => saveStorage(id, el.value));
+        el.addEventListener('change', () => saveStorage(id, el.value));
+      });
+
+      // Restore & wire NHS Number
+      const nhsEl = document.getElementById('data_nhs');
+      if (nhsEl) {
+        const savedNhs = loadStorage('data_nhs');
+        if (savedNhs !== null) {
+          nhsEl.value = formatNHSDigits(savedNhs);
+        }
+        nhsEl.addEventListener('input', () => {
+          nhsEl.value = formatNHSDigits(nhsEl.value);
+          saveStorage('data_nhs', nhsEl.value);
+          validateAllFields(false);
+        });
+        nhsEl.addEventListener('blur', () => {
+          validateAllFields(true);
+        });
+      }
+
+      // Restore & wire UK Date fields + Calendar Pickers
+      DATE_FIELD_IDS.forEach(id => {
+        const textEl = document.getElementById(id);
+        const hiddenEl = document.getElementById('hidden_' + id);
+        const calBtn = document.querySelector(`.cal-btn[data-target="${id}"]`);
+        if (!textEl || !hiddenEl) return;
+
+        const saved = loadStorage(id);
+        if (saved !== null && saved.trim() !== '') {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(saved.trim())) {
+            const uk = isoToUK(saved.trim());
+            textEl.value = uk;
+            saveStorage(id, uk);
+          } else {
+            textEl.value = formatDateDigits(saved);
+          }
+          syncHiddenDate(id);
+        }
+
+        textEl.addEventListener('input', () => {
+          textEl.value = formatDateDigits(textEl.value);
+          saveStorage(id, textEl.value);
+          syncHiddenDate(id);
+          validateAllFields(false);
+        });
+
+        textEl.addEventListener('blur', () => {
+          syncHiddenDate(id);
+          validateAllFields(true);
+        });
+
+        if (calBtn) {
+          calBtn.addEventListener('click', () => {
+            updateHiddenDateBounds();
+            syncHiddenDate(id);
+            if (typeof hiddenEl.showPicker === 'function') {
+              try {
+                hiddenEl.showPicker();
+              } catch (err) {
+                hiddenEl.focus();
+                hiddenEl.click();
+              }
+            } else {
+              hiddenEl.focus();
+              hiddenEl.click();
+            }
+          });
+        }
+
+        hiddenEl.addEventListener('pointerdown', () => {
+          updateHiddenDateBounds();
+          syncHiddenDate(id);
+        });
+
+        hiddenEl.addEventListener('change', () => {
+          if (hiddenEl.value) {
+            const uk = isoToUK(hiddenEl.value);
+            textEl.value = uk;
+            saveStorage(id, uk);
+            validateAllFields(true);
+          }
+        });
+      });
+
+      validateAllFields(true);
+    });
+
+    // Download Checklist with inline validation warning
+    function hideDownloadConfirms() {
+      const topBar = document.getElementById('downloadConfirmTop');
+      const bottomBar = document.getElementById('downloadConfirmBottom');
+      if (topBar) topBar.classList.remove('visible');
+      if (bottomBar) bottomBar.classList.remove('visible');
+    }
+
+    function requestDownloadProgress(position) {
+      const errors = validateAllFields(true);
+      if (errors > 0) {
+        hideDownloadConfirms();
+        const targetId = position === 'bottom' ? 'downloadConfirmBottom' : 'downloadConfirmTop';
+        const bar = document.getElementById(targetId);
+        if (bar) bar.classList.add('visible');
+        return;
+      }
+      executeDownloadProgress();
+    }
+
+    function executeDownloadProgress() {
+      hideDownloadConfirms();
+      hideResetConfirm();
+
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(chk => {
+        if (chk.checked) {
+          chk.setAttribute('checked', 'checked');
+        } else {
+          chk.removeAttribute('checked');
+        }
+      });
+
+      const inputs = document.querySelectorAll('input[type="text"], input[type="date"], textarea');
+      inputs.forEach(inp => {
+        inp.setAttribute('value', inp.value);
+        if (inp.tagName.toLowerCase() === 'textarea') {
+          inp.textContent = inp.value;
+        }
+      });
+
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'chc-claim-checklist.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Reset Checklist with inline confirmation
+    function showResetConfirm() {
+      const bar = document.getElementById('resetConfirmBar');
+      if (bar) bar.classList.add('visible');
+    }
+
+    function hideResetConfirm() {
+      const bar = document.getElementById('resetConfirmBar');
+      if (bar) bar.classList.remove('visible');
+    }
+
+    function executeResetChecklist() {
+      hideResetConfirm();
+      hideDownloadConfirms();
+
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(chk => {
+        chk.checked = false;
+        chk.removeAttribute('checked');
+        removeStorage(chk.id);
+      });
+
+      const inputs = document.querySelectorAll('input[type="text"], input[type="date"], textarea');
+      inputs.forEach(inp => {
+        inp.value = '';
+        inp.removeAttribute('value');
+        if (inp.tagName.toLowerCase() === 'textarea') {
+          inp.textContent = '';
+        }
+        removeStorage(inp.id);
+      });
+
+      validateAllFields(false);
+    }
+  </script>
 
 </body>
 </html>
