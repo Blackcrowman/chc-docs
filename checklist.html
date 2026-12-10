@@ -3,7 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NHS CHC Claim Checklist - CHC Blueprint</title>
+  <title>NHS Care Fee Claim Checklist (CHC, PUPoC &amp; Section 117) - CHC Blueprint</title>
+  <meta name="description" content="Free interactive care fee claim checklist for families in England and Wales covering NHS Continuing Healthcare (CHC), PUPoC, and Section 117 Aftercare. Track authority documents, GP notes, care home logs, and statutory records.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "CHC Blueprint",
+        "legalName": "CROWDROP LTD",
+        "url": "https://chcblueprint.co.uk",
+        "email": "info@chcblueprint.co.uk",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Suite A, 82 James Carter Road",
+          "addressLocality": "Mildenhall",
+          "postalCode": "IP28 7DE",
+          "addressCountry": "GB"
+        },
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "England"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Wales"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the minimum evidence needed to start an NHS Continuing Healthcare (CHC) or PUPoC claim?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The essential starting records are full GP medical records (not a 2-page summary) and complete care home or care agency files including care plans, daily logs, eMAR medication charts, falls diaries, risk assessments, and fee statements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What legal authority do I need to request care records for a CHC claim?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a living claimant with mental capacity, a signed Letter of Authority is sufficient. If they lack capacity, you need a registered Lasting Power of Attorney (Health or Financial) or Court of Protection Deputyship. For a deceased claimant, Power of Attorney ends on death and you need to be the executor of the will or hold a signed Letter of Authority from the executor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long do GP surgeries and care homes have to provide records?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Article 15 of the UK GDPR and Section 45 of the Data Protection Act 2018, organisations must provide records for a living person free of charge within one calendar month. For a deceased person, Section 3 of the Access to Health Records Act 1990 sets a statutory deadline of 40 calendar days."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --chc-navy: #1E3A8A;
@@ -71,6 +132,25 @@
       padding: 22px;
       box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     }
+    .signpost-banner {
+      border: 1.5px solid var(--chc-navy);
+      background-color: var(--chc-light-bg);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 15px;
+      color: var(--chc-slate-dark);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+    .signpost-banner strong {
+      color: var(--chc-navy);
+    }
+    .signpost-link {
+      color: var(--chc-navy);
+      font-weight: 700;
+      text-decoration: underline;
+    }
     .card {
       border: 1.5px solid var(--chc-border);
       border-radius: 8px;
@@ -84,6 +164,7 @@
       color: #ffffff;
       background-color: var(--chc-navy);
       padding: 10px 16px;
+      margin: 0;
     }
     .card-subtitle {
       font-size: 14.5px;
@@ -92,6 +173,7 @@
       font-style: italic;
       border-bottom: 1px solid #d1d5db;
       background-color: var(--chc-light-bg);
+      text-wrap: pretty;
     }
     /* Validation Summary Banner */
     .validation-banner {
@@ -150,6 +232,7 @@
       color: var(--chc-slate-body);
       margin-top: 4px;
       line-height: 1.45;
+      text-wrap: pretty;
     }
     .header-row {
       background-color: #dbeafe !important;
@@ -287,6 +370,13 @@
       align-items: center;
       margin-bottom: 4px;
     }
+    .field-helper-note {
+      font-size: 13px;
+      color: var(--chc-slate-body);
+      margin-top: 5px;
+      line-height: 1.35;
+      text-align: left;
+    }
     /* Inline Confirmation Bars */
     .inline-confirm-bar {
       display: none;
@@ -350,6 +440,7 @@
       margin-bottom: 18px;
       font-size: 16px;
       line-height: 1.55;
+      text-wrap: pretty;
     }
     .amber-callout-title {
       font-weight: 700;
@@ -379,6 +470,7 @@
       color: var(--chc-slate-body);
       line-height: 1.5;
       margin-bottom: 14px;
+      text-wrap: pretty;
     }
     .button-grid {
       display: flex;
@@ -469,18 +561,19 @@
       font-size: 13px;
       color: var(--chc-slate-body);
       margin-top: 16px;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
 
   <h1>CHC Blueprint</h1>
-  <div class="subtitle-main">NHS CHC &amp; PUPoC Claim Checklist (England &amp; Wales only)</div>
+  <div class="subtitle-main">NHS Care Fee Claim Checklist: CHC, PUPoC &amp; Section 117 (England &amp; Wales only)</div>
 
   <div class="download-bar">
     <button type="button" class="action-download-btn" onclick="requestDownloadProgress('top')">Download Checklist</button>
     <div id="downloadConfirmTop" class="inline-confirm-bar" role="alert">
-      <span>One or more details in Claimant Details have validation errors highlighted in red. Do you still want to download the checklist?</span>
+      <span>One or more details in Claim Details have validation errors highlighted in red. Do you still want to download the checklist?</span>
       <div class="inline-confirm-actions">
         <button type="button" class="confirm-yes-btn" onclick="executeDownloadProgress()">Yes, Download Anyway</button>
         <button type="button" class="confirm-cancel-btn" onclick="hideDownloadConfirms()">Cancel</button>
@@ -489,9 +582,16 @@
   </div>
 
   <div class="container">
-    <!-- Checklist Card 0: Common Claimant Data -->
+
+    <!-- Section 117 Signpost -->
+    <div class="signpost-banner">
+      <strong>Was your relative ever detained in hospital under Section 3 of the Mental Health Act?</strong>
+      Section 117 Aftercare needs far fewer records than CHC and follows completely separate rules. Read our <a href="https://blackcrowman.github.io/chc-docs/section117guide.html" class="signpost-link">Section 117 Basic&nbsp;Guide&nbsp;&rarr;</a>
+    </div>
+
+    <!-- Checklist Card 0: Common Claim Data -->
     <div class="card">
-      <div class="card-title">Claimant Details (Master Log)</div>
+      <h2 class="card-title">Claim Details </h2>
       <div class="card-subtitle">Fill in these details once and refer back when needed.</div>
       <div id="validationBanner" class="validation-banner" role="alert"></div>
       <table class="data-input-table">
@@ -537,6 +637,7 @@
                     </button>
                     <input type="date" id="hidden_data_start_date" class="hidden-date" min="2012-04-01" tabindex="-1">
                   </div>
+                  <div class="field-helper-note">Historic CHC/PUPoC in England runs from 01/04/2012; Section 117 claims can go back further.</div>
                   <div id="error_data_start_date" class="field-error" role="alert"></div>
                 </div>
                 <div class="date-field-group">
@@ -562,7 +663,7 @@
 
     <!-- Checklist Card 1: Authority to Act -->
     <div class="card authority-section">
-      <div class="card-title">1. Authority to Act</div>
+      <h2 class="card-title">1. Authority to Act</h2>
       <div class="card-subtitle">Establish your legal authority to access records and manage the claim.</div>
       <table>
         <thead>
@@ -577,7 +678,7 @@
             <td class="col-check"></td>
           </tr>
           <tr><td class="sub-item">Signed Letter of Authority from Claimant (if living, where they have capacity)</td><td class="col-check"><input type="checkbox" id="chk_24"></td></tr>
-          <tr><td class="sub-item">Power of Attorney Finance or Health (if living)</td><td class="col-check"><input type="checkbox" id="chk_7"></td></tr>
+          <tr><td class="sub-item">Power of Attorney Finance or Health, or Court of Protection Deputyship (if living)</td><td class="col-check"><input type="checkbox" id="chk_7"></td></tr>
           <tr><td class="sub-item">Will &amp; Proof Of Executorship (if deceased)</td><td class="col-check"><input type="checkbox" id="chk_8"></td></tr>
           <tr><td class="sub-item">Letter of Authority from Estate (if deceased) if not Executor</td><td class="col-check"><input type="checkbox" id="chk_9"></td></tr>
         </tbody>
@@ -586,7 +687,7 @@
 
     <!-- Checklist Card 2: Absolute Minimum -->
     <div class="card">
-      <div class="card-title">2. Absolute Minimum</div>
+      <h2 class="card-title">2. Absolute Minimum</h2>
       <div class="card-subtitle">The vital information providers and what's needed.</div>
       <table>
         <thead>
@@ -617,15 +718,15 @@
     <!-- Amber Callout: Encourage checking Sections 3 & 4 -->
     <div class="amber-callout">
       <div class="amber-callout-title">Important: Keep Scrolling for Sections 3 &amp; 4</div>
-      GP and care home records are the minimum needed to start, but the more supporting evidence you gather from the extra providers below (such as district nursing, hospital discharge summaries, and social care files), the stronger your claim will be. Check Sections 3 and 4 before sending your requests.
+      GP and care home records are the minimum needed to start, but the more supporting evidence you gather from the extra providers below (such as district nursing, hospital discharge summaries, and social care files), the stronger your claim will be. Check Sections 3 and 4 before sending your&nbsp;requests.
     </div>
 
     <!-- Mid-Page Call to Action Box -->
     <div class="next-steps-container">
       <div class="next-steps-title">Don't Get Fobbed Off With Summaries</div>
-      <div class="next-steps-subtitle">Ask casually and GPs often send a 2-page summary while care homes send a basic care plan, leaving out the daily logs, eMAR charts, and free-text notes a CHC claim actually depends on. Our Get the Records (£49) pack gives you the exact UK GDPR and AHRA wording, authority forms, and escalation letters to force full, unredacted PDFs within legal deadlines.</div>
+      <div class="next-steps-subtitle">Ask casually and GPs often send a 2-page summary while care homes send a basic care plan, leaving out the daily logs, eMAR charts, and free-text notes a CHC claim actually depends on. Our CHC &amp; PUPoC Record-Gathering Template Pack (£49, deductible from our £249 Full Record Audit using code TOOLKIT49) gives you the exact UK GDPR and AHRA wording, authority forms, and escalation letters to force full, unredacted PDFs within legal&nbsp;deadlines.</div>
       <div class="button-grid">
-        <a href="https://payhip.com/b/Wiucw" target="_blank" rel="noopener" class="chc-button">
+        <a href="https://payhip.com/b/gVMrR" target="_blank" rel="noopener" class="chc-button">
           <span class="button-header">Get Template Pack</span>
           <span class="button-sub">Instant Access (£49)</span>
         </a>
@@ -638,8 +739,8 @@
 
     <!-- Checklist Card 3: Extended Core Providers -->
     <div class="card">
-      <div class="card-title">3. Additional Care Providers</div>
-      <div class="card-subtitle">GP and care home records are the minimum needed to start, though the more supporting evidence you can gather from these providers, the stronger your claim will be.</div>
+      <h2 class="card-title">3. Additional Care Providers</h2>
+      <div class="card-subtitle">Other core council and NHS bodies that often hold crucial care, nursing, and funding evidence.</div>
       <table>
         <thead>
           <tr>
@@ -664,7 +765,7 @@
           </tr>
           <tr>
             <td>
-              <strong>Integrated Care Board (ICB)</strong>
+              <strong>Integrated Care Board (ICB) / Local Health Board</strong>
               <div class="sub-details">Previous DST assessments, MDT meeting notes &amp; formal checklist refusal documentation.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_14"></td>
@@ -682,7 +783,7 @@
 
     <!-- Checklist Card 4: Specialist Providers & Supporting Evidence -->
     <div class="card">
-      <div class="card-title">4. Specialist Care Providers &amp; Additional Evidence</div>
+      <h2 class="card-title">4. Specialist Care Providers &amp; Additional Evidence</h2>
       <div class="card-subtitle">Additional specialist clinical records and benefit award notices (add if applicable).</div>
       <table>
         <thead>
@@ -695,7 +796,7 @@
           <tr>
             <td>
               <strong>NHS Mental Health Trust</strong>
-              <div class="sub-details">MHA detention docs, psychiatric assessments, CPA reviews, Section 117 plans &amp; tribunal records.</div>
+              <div class="sub-details">Psychiatric assessments, CPA reviews, tribunal records &amp; MHA detention docs. <em>(If detained under Section 3, check our <a href="https://blackcrowman.github.io/chc-docs/section117guide.html" class="inline-link">Section 117 Guide</a> first.)</em></div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_16"></td>
           </tr>
@@ -769,9 +870,9 @@
     <!-- Bottom Call to Action Box -->
     <div class="next-steps-container">
       <div class="next-steps-title">Ready to take the next step?</div>
-      <div class="next-steps-subtitle">Need complete, audit-ready records? Start with the £49 template pack. Already hold full GP, care home, and clinical PDFs? Send them in for an independent viability check.</div>
+      <div class="next-steps-subtitle">Need complete, audit-ready records? Start with the £49 Template Pack (deductible from our £249 Full Record Audit using code TOOLKIT49). Already hold full GP, care home, and clinical PDFs? Send them in for an independent viability&nbsp;check.</div>
       <div class="button-grid">
-        <a href="https://payhip.com/b/Wiucw" target="_blank" rel="noopener" class="chc-button">
+        <a href="https://payhip.com/b/gVMrR" target="_blank" rel="noopener" class="chc-button">
           <span class="button-header">Need Records?</span>
           <span class="button-sub">Get the Template Pack (£49)</span>
         </a>
@@ -786,7 +887,7 @@
     <div class="download-bar" style="margin-bottom: 0;">
       <button type="button" class="action-download-btn" onclick="requestDownloadProgress('bottom')">Download Checklist</button>
       <div id="downloadConfirmBottom" class="inline-confirm-bar" role="alert">
-        <span>One or more details in Claimant Details have validation errors highlighted in red. Do you still want to download the checklist?</span>
+        <span>One or more details in Claim Details have validation errors highlighted in red. Do you still want to download the checklist?</span>
         <div class="inline-confirm-actions">
           <button type="button" class="confirm-yes-btn" onclick="executeDownloadProgress()">Yes, Download Anyway</button>
           <button type="button" class="confirm-cancel-btn" onclick="hideDownloadConfirms()">Cancel</button>
@@ -795,7 +896,8 @@
     </div>
 
     <div class="legal-footer">
-      &copy; 2026 CROWDROP LTD (trading as CHC Blueprint) &bull; England &amp; Wales only &bull; <a href="https://blackcrowman.github.io/chc-docs/privacy.html" target="_blank" rel="noopener" class="inline-link">Privacy Policy</a> &bull; <a href="https://blackcrowman.github.io/chc-docs/terms.html" target="_blank" rel="noopener" class="inline-link">Terms of Service</a>
+      &copy; 2026 CROWDROP LTD (trading as CHC Blueprint) &bull; Company No. 15925462 &bull; Suite A, 82 James Carter Road, Mildenhall, IP28 7DE<br>
+      England &amp; Wales only &bull; <a href="mailto:info@chcblueprint.co.uk" class="inline-link">info@chcblueprint.co.uk</a> &bull; <a href="https://blackcrowman.github.io/chc-docs/privacy.html" target="_blank" rel="noopener" class="inline-link">Privacy Policy</a> &bull; <a href="https://blackcrowman.github.io/chc-docs/terms.html" target="_blank" rel="noopener" class="inline-link">Terms of Service</a>
     </div>
   </div>
 
@@ -967,7 +1069,7 @@
       }
     }
 
-    // Validate all Claimant Details fields
+    // Validate all Claim Details fields
     function validateAllFields(forcePartial = false) {
       const today = getTodayDate();
       const eighteenYearsAgo = getEighteenYearsAgoDate();
