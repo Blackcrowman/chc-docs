@@ -567,21 +567,23 @@
 </head>
 <body>
 
-  <h1>CHC Blueprint</h1>
-  <div class="subtitle-main">NHS Care Fee Claim Checklist: CHC, PUPoC &amp; Section 117 (England &amp; Wales only)</div>
+  <header>
+    <h1>CHC Blueprint</h1>
+    <div class="subtitle-main">NHS Care Fee Claim Checklist: CHC, PUPoC &amp; Section 117 (England &amp; Wales only)</div>
 
-  <div class="download-bar">
-    <button type="button" class="action-download-btn" onclick="requestDownloadProgress('top')">Download Checklist</button>
-    <div id="downloadConfirmTop" class="inline-confirm-bar" role="alert">
-      <span>One or more details in Claim Details have validation errors highlighted in red. Do you still want to download the checklist?</span>
-      <div class="inline-confirm-actions">
-        <button type="button" class="confirm-yes-btn" onclick="executeDownloadProgress()">Yes, Download Anyway</button>
-        <button type="button" class="confirm-cancel-btn" onclick="hideDownloadConfirms()">Cancel</button>
+    <div class="download-bar">
+      <button type="button" class="action-download-btn" onclick="requestDownloadProgress('top')">Download Checklist</button>
+      <div id="downloadConfirmTop" class="inline-confirm-bar" role="alert">
+        <span>One or more details in Claim Details have validation errors highlighted in red. Do you still want to download the checklist?</span>
+        <div class="inline-confirm-actions">
+          <button type="button" class="confirm-yes-btn" onclick="executeDownloadProgress()">Yes, Download Anyway</button>
+          <button type="button" class="confirm-cancel-btn" onclick="hideDownloadConfirms()">Cancel</button>
+        </div>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div class="container">
+  <main class="container">
 
     <!-- Section 117 Signpost -->
     <div class="signpost-banner">
@@ -597,31 +599,31 @@
       <table class="data-input-table">
         <tbody>
           <tr>
-            <td style="width: 36%; font-weight: 600; padding-top: 18px;">Claimant Name</td>
+            <td style="width: 36%; font-weight: 600; padding-top: 18px;"><label for="data_name">Claimant Name</label></td>
             <td><input type="text" id="data_name" class="data-input-field" placeholder="Enter full name"></td>
           </tr>
           <tr>
-            <td style="font-weight: 600; padding-top: 18px;">Date of Birth</td>
+            <td style="font-weight: 600; padding-top: 18px;"><label for="data_dob">Date of Birth</label></td>
             <td>
               <div class="date-input-wrapper">
                 <input type="text" id="data_dob" class="data-input-field date-text-input" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" autocomplete="off">
-                <button type="button" class="cal-btn" data-target="data_dob" title="Choose date from calendar" aria-label="Choose date from calendar">
-                  <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
+                <button type="button" class="cal-btn" data-target="data_dob" title="Choose date from calendar" aria-label="Choose date of birth from calendar">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
                 </button>
-                <input type="date" id="hidden_data_dob" class="hidden-date" min="1900-01-01" tabindex="-1">
+                <input type="date" id="hidden_data_dob" class="hidden-date" min="1900-01-01" tabindex="-1" aria-label="Date of Birth calendar picker">
               </div>
               <div id="error_data_dob" class="field-error" role="alert"></div>
             </td>
           </tr>
           <tr>
-            <td style="font-weight: 600; padding-top: 18px;">NHS Number</td>
+            <td style="font-weight: 600; padding-top: 18px;"><label for="data_nhs">NHS Number</label></td>
             <td>
               <input type="text" id="data_nhs" class="data-input-field" placeholder="123 456 7890" maxlength="12" inputmode="numeric" autocomplete="off">
               <div id="error_data_nhs" class="field-error" role="alert"></div>
             </td>
           </tr>
           <tr>
-            <td style="font-weight: 600; padding-top: 18px;">Addresses &amp; Postcodes for Period of Claim</td>
+            <td style="font-weight: 600; padding-top: 18px;"><label for="data_address">Addresses &amp; Postcodes for Period of Claim</label></td>
             <td><textarea id="data_address" class="data-input-field" placeholder="Enter care home or residential address history"></textarea></td>
           </tr>
           <tr>
@@ -629,28 +631,28 @@
             <td>
               <div class="date-range-wrapper">
                 <div class="date-field-group">
-                  <span class="date-field-label">Claim Start Date</span>
+                  <label for="data_start_date" class="date-field-label">Claim Start Date</label>
                   <div class="date-input-wrapper">
                     <input type="text" id="data_start_date" class="data-input-field date-text-input" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" autocomplete="off">
-                    <button type="button" class="cal-btn" data-target="data_start_date" title="Choose date from calendar" aria-label="Choose date from calendar">
-                      <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
+                    <button type="button" class="cal-btn" data-target="data_start_date" title="Choose date from calendar" aria-label="Choose claim start date from calendar">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
                     </button>
-                    <input type="date" id="hidden_data_start_date" class="hidden-date" min="2012-04-01" tabindex="-1">
+                    <input type="date" id="hidden_data_start_date" class="hidden-date" min="2012-04-01" tabindex="-1" aria-label="Claim Start Date calendar picker">
                   </div>
                   <div class="field-helper-note">Historic CHC/PUPoC in England runs from 01/04/2012; Section 117 claims can go back further.</div>
                   <div id="error_data_start_date" class="field-error" role="alert"></div>
                 </div>
                 <div class="date-field-group">
-                  <span class="date-field-label">
+                  <label for="data_end_date" class="date-field-label">
                     Claim End Date
                     <span style="font-weight: normal; font-size: 13px; color: #64748b;">(Date of Death if applicable)</span>
-                  </span>
+                  </label>
                   <div class="date-input-wrapper">
                     <input type="text" id="data_end_date" class="data-input-field date-text-input" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" autocomplete="off">
-                    <button type="button" class="cal-btn" data-target="data_end_date" title="Choose date from calendar" aria-label="Choose date from calendar">
-                      <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
+                    <button type="button" class="cal-btn" data-target="data_end_date" title="Choose date from calendar" aria-label="Choose claim end date from calendar">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
                     </button>
-                    <input type="date" id="hidden_data_end_date" class="hidden-date" min="2012-04-01" tabindex="-1">
+                    <input type="date" id="hidden_data_end_date" class="hidden-date" min="2012-04-01" tabindex="-1" aria-label="Claim End Date calendar picker">
                   </div>
                   <div id="error_data_end_date" class="field-error" role="alert"></div>
                 </div>
@@ -677,10 +679,10 @@
             <td><strong>Authority To Act:</strong> <span style="color: var(--chc-slate-body); font-weight: normal;">(Need 1 of these 4)</span></td>
             <td class="col-check"></td>
           </tr>
-          <tr><td class="sub-item">Signed Letter of Authority from Claimant (if living, where they have capacity)</td><td class="col-check"><input type="checkbox" id="chk_24"></td></tr>
-          <tr><td class="sub-item">Power of Attorney Finance or Health, or Court of Protection Deputyship (if living)</td><td class="col-check"><input type="checkbox" id="chk_7"></td></tr>
-          <tr><td class="sub-item">Will &amp; Proof Of Executorship (if deceased)</td><td class="col-check"><input type="checkbox" id="chk_8"></td></tr>
-          <tr><td class="sub-item">Letter of Authority from Estate (if deceased) if not Executor</td><td class="col-check"><input type="checkbox" id="chk_9"></td></tr>
+          <tr><td class="sub-item"><label for="chk_24">Signed Letter of Authority from Claimant (if living, where they have capacity)</label></td><td class="col-check"><input type="checkbox" id="chk_24"></td></tr>
+          <tr><td class="sub-item"><label for="chk_7">Power of Attorney Finance or Health, or Court of Protection Deputyship (if living)</label></td><td class="col-check"><input type="checkbox" id="chk_7"></td></tr>
+          <tr><td class="sub-item"><label for="chk_8">Will &amp; Proof Of Executorship (if deceased)</label></td><td class="col-check"><input type="checkbox" id="chk_8"></td></tr>
+          <tr><td class="sub-item"><label for="chk_9">Letter of Authority from Estate (if deceased) if not Executor</label></td><td class="col-check"><input type="checkbox" id="chk_9"></td></tr>
         </tbody>
       </table>
     </div>
@@ -699,14 +701,14 @@
         <tbody>
           <tr>
             <td>
-              <strong>GP Practice Manager</strong>
+              <label for="chk_10"><strong>GP Practice Manager</strong></label>
               <div class="sub-details">Full medical records, summary care records, historical consultations &amp; GP notes.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_10"></td>
           </tr>
           <tr>
             <td>
-              <strong>Care Home Manager / Care Agency</strong>
+              <label for="chk_11"><strong>Care Home Manager / Care Agency</strong></label>
               <div class="sub-details">Care plans, daily logs, eMAR, falls diaries, risk assessments, Waterlow/MUST &amp; cost statements.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_11"></td>
@@ -751,28 +753,28 @@
         <tbody>
           <tr>
             <td>
-              <strong>Local Authority / Social Services</strong>
+              <label for="chk_12"><strong>Local Authority / Social Services</strong></label>
               <div class="sub-details">Social care assessments, financial contribution records, social work notes &amp; safeguarding files.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_12"></td>
           </tr>
           <tr>
             <td>
-              <strong>Community Health / District Nursing</strong>
+              <label for="chk_13"><strong>Community Health / District Nursing</strong></label>
               <div class="sub-details">District nursing notes, tissue viability/wound assessments, occupational therapy &amp; continence notes.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_13"></td>
           </tr>
           <tr>
             <td>
-              <strong>Integrated Care Board (ICB) / Local Health Board</strong>
+              <label for="chk_14"><strong>Integrated Care Board (ICB) / Local Health Board</strong></label>
               <div class="sub-details">Previous DST assessments, MDT meeting notes &amp; formal checklist refusal documentation.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_14"></td>
           </tr>
           <tr>
             <td>
-              <strong>Hospital Inpatient &amp; Outpatient Services</strong>
+              <label for="chk_15"><strong>Hospital Inpatient &amp; Outpatient Services</strong></label>
               <div class="sub-details">Discharge summaries, inpatient notes, A&amp;E attendances &amp; specialist outpatient clinic letters.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_15"></td>
@@ -795,56 +797,56 @@
         <tbody>
           <tr>
             <td>
-              <strong>NHS Mental Health Trust</strong>
+              <label for="chk_16"><strong>NHS Mental Health Trust</strong></label>
               <div class="sub-details">Psychiatric assessments, CPA reviews, tribunal records &amp; MHA detention docs. <em>(If detained under Section 3, check our <a href="https://blackcrowman.github.io/chc-docs/section117guide.html" class="inline-link">Section 117 Guide</a> first.)</em></div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_16"></td>
           </tr>
           <tr>
             <td>
-              <strong>NHS Memory Clinic / Older Adult Services</strong>
+              <label for="chk_17"><strong>NHS Memory Clinic / Older Adult Services</strong></label>
               <div class="sub-details">Cognitive assessments, ACE/MMSE sheets, diagnosis records &amp; consultant letters.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_17"></td>
           </tr>
           <tr>
             <td>
-              <strong>NHS Community Falls Prevention Service</strong>
+              <label for="chk_18"><strong>NHS Community Falls Prevention Service</strong></label>
               <div class="sub-details">Falls &amp; balance assessments, bone health screening &amp; environmental safety reports.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_18"></td>
           </tr>
           <tr>
             <td>
-              <strong>Hospice / Palliative Care Provider</strong>
+              <label for="chk_19"><strong>Hospice / Palliative Care Provider</strong></label>
               <div class="sub-details">Inpatient notes, palliative MDT reviews, end-of-life pathways &amp; symptom control charts.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_19"></td>
           </tr>
           <tr>
             <td>
-              <strong>Community Dental / Special Care Dental</strong>
+              <label for="chk_20"><strong>Community Dental / Special Care Dental</strong></label>
               <div class="sub-details">Dental health assessments, domiciliary visit notes &amp; records of oral pain or infection.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_20"></td>
           </tr>
           <tr>
             <td>
-              <strong>Optometry / Ophthalmology Providers</strong>
+              <label for="chk_21"><strong>Optometry / Ophthalmology Providers</strong></label>
               <div class="sub-details">Sight test records, visual acuity assessments &amp; specialist ophthalmology clinic notes.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_21"></td>
           </tr>
           <tr>
             <td>
-              <strong>Deprivation of Liberty Safeguards (DoLS) Records</strong>
+              <label for="chk_22"><strong>Deprivation of Liberty Safeguards (DoLS) Records</strong></label>
               <div class="sub-details">DoLS authorisation forms, best interests &amp; mental capacity assessments.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_22"></td>
           </tr>
           <tr>
             <td>
-              <strong>DWP Attendance Allowance &amp; Carer's Allowance Records</strong>
+              <label for="chk_23"><strong>DWP Attendance Allowance &amp; Carer's Allowance Records</strong></label>
               <div class="sub-details">Benefit award notices, care component assessments, and historical correspondence.</div>
             </td>
             <td class="col-check"><input type="checkbox" id="chk_23"></td>
@@ -895,11 +897,11 @@
       </div>
     </div>
 
-    <div class="legal-footer">
+    <footer class="legal-footer">
       &copy; 2026 CROWDROP LTD (trading as CHC Blueprint) &bull; Company No. 15925462 &bull; Suite A, 82 James Carter Road, Mildenhall, IP28 7DE<br>
       England &amp; Wales only &bull; <a href="mailto:info@chcblueprint.co.uk" class="inline-link">info@chcblueprint.co.uk</a> &bull; <a href="https://blackcrowman.github.io/chc-docs/privacy.html" target="_blank" rel="noopener" class="inline-link">Privacy Policy</a> &bull; <a href="https://blackcrowman.github.io/chc-docs/terms.html" target="_blank" rel="noopener" class="inline-link">Terms of Service</a>
-    </div>
-  </div>
+    </footer>
+  </main>
 
   <script>
     const DATE_FIELD_IDS = ['data_dob', 'data_start_date', 'data_end_date'];
