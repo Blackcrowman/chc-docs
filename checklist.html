@@ -81,39 +81,39 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       color: var(--chc-slate-dark);
-      line-height: 1.45;
+      line-height: 1.6;
       max-width: 860px;
       margin: 0 auto;
-      padding: 20px 20px 32px 20px;
+      padding: 24px 20px 36px 20px;
       background-color: #f8fafc;
       -webkit-font-smoothing: antialiased;
     }
     h1 {
       color: var(--chc-navy);
       text-align: center;
-      margin: 0 0 4px 0;
-      font-size: 28px;
+      margin: 0 0 6px 0;
+      font-size: 32px;
       font-weight: 800;
     }
     .subtitle-main {
       text-align: center;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--chc-navy);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .download-bar {
       text-align: center;
-      margin-bottom: 20px;
-      margin-top: 15px;
+      margin-bottom: 24px;
+      margin-top: 16px;
     }
     .action-download-btn {
       background-color: var(--chc-navy);
       color: #ffffff;
       border: none;
-      padding: 11px 18px;
+      padding: 13px 22px;
       border-radius: 6px;
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -129,18 +129,32 @@
       background: #ffffff;
       border: 2px solid var(--chc-border);
       border-radius: 10px;
-      padding: 22px;
+      padding: 26px;
       box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .reassurance-banner {
+      border: 1.5px solid var(--chc-green);
+      background-color: #f0fdf4;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 17px;
+      color: var(--chc-slate-dark);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+    .reassurance-banner strong {
+      color: #14532d;
     }
     .signpost-banner {
       border: 1.5px solid var(--chc-navy);
       background-color: var(--chc-light-bg);
       border-radius: 8px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      font-size: 15px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 17px;
       color: var(--chc-slate-dark);
-      line-height: 1.55;
+      line-height: 1.65;
       text-wrap: pretty;
     }
     .signpost-banner strong {
@@ -155,24 +169,25 @@
       border: 1.5px solid var(--chc-border);
       border-radius: 8px;
       background-color: var(--chc-light-bg);
-      margin-bottom: 18px;
+      margin-bottom: 24px;
       overflow: hidden;
     }
     .card-title {
-      font-size: 17px;
+      font-size: 20px;
       font-weight: 700;
       color: #ffffff;
       background-color: var(--chc-navy);
-      padding: 10px 16px;
+      padding: 13px 20px;
       margin: 0;
     }
     .card-subtitle {
-      font-size: 14.5px;
+      font-size: 16px;
       color: var(--chc-slate-body);
-      padding: 8px 16px;
+      padding: 10px 20px;
       font-style: italic;
       border-bottom: 1px solid #d1d5db;
       background-color: var(--chc-light-bg);
+      line-height: 1.5;
       text-wrap: pretty;
     }
     /* Validation Summary Banner */
@@ -181,8 +196,8 @@
       background-color: #fef2f2;
       border-bottom: 1.5px solid #dc2626;
       color: #991b1b;
-      padding: 10px 16px;
-      font-size: 14.5px;
+      padding: 12px 20px;
+      font-size: 15.5px;
       font-weight: 600;
     }
     .validation-banner.visible {
@@ -194,25 +209,26 @@
       background-color: #ffffff;
     }
     th {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--chc-navy);
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      padding: 9px 16px;
+      padding: 11px 20px;
       text-align: left;
       border-bottom: 1.5px solid #d1d5db;
       background-color: #f1f5f9;
     }
     th.col-check, td.col-check {
       text-align: center;
-      width: 95px;
+      width: 105px;
       white-space: nowrap;
     }
     td {
-      padding: 12px 16px;
+      padding: 14px 20px;
       border-bottom: 1px solid #e2e8f0;
-      font-size: 16px;
+      font-size: 18px;
+      line-height: 1.55;
       color: var(--chc-slate-dark);
       vertical-align: middle;
     }
@@ -223,15 +239,15 @@
       border-bottom: none;
     }
     .sub-item {
-      padding-left: 26px;
-      font-size: 16px;
+      padding-left: 28px;
+      font-size: 17.5px;
       color: var(--chc-slate-dark);
     }
     .sub-details {
-      font-size: 14.5px;
+      font-size: 15.5px;
       color: var(--chc-slate-body);
-      margin-top: 4px;
-      line-height: 1.45;
+      margin-top: 5px;
+      line-height: 1.55;
       text-wrap: pretty;
     }
     .header-row {
@@ -239,23 +255,23 @@
       font-weight: 600;
     }
     input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
+      width: 22px;
+      height: 22px;
       accent-color: var(--chc-navy);
       cursor: pointer;
       vertical-align: middle;
     }
     .data-input-table td {
-      padding: 10px 16px;
+      padding: 12px 20px;
       vertical-align: top;
     }
     .data-input-field {
       width: 100%;
-      padding: 8px 10px;
+      padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 5px;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 17px;
       color: var(--chc-slate-dark);
       background-color: #ffffff;
     }
@@ -277,7 +293,7 @@
     }
     textarea.data-input-field {
       resize: vertical;
-      height: 64px;
+      height: 74px;
     }
     /* UK Date Input Wrapper & Calendar Picker Button */
     .date-input-wrapper {
@@ -287,7 +303,7 @@
       width: 100%;
     }
     .date-text-input {
-      padding-right: 38px;
+      padding-right: 40px;
     }
     .cal-btn {
       position: absolute;
@@ -307,8 +323,8 @@
       background-color: #f1f5f9;
     }
     .cal-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       fill: currentColor;
     }
     .hidden-date {
@@ -336,12 +352,12 @@
     }
     .field-error {
       color: #b91c1c;
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 600;
-      margin-top: 5px;
+      margin-top: 6px;
       display: none;
       text-align: left;
-      line-height: 1.35;
+      line-height: 1.4;
     }
     .field-error.visible {
       display: block;
@@ -358,23 +374,23 @@
       text-align: center;
     }
     .date-field-label {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--chc-slate-body);
       font-weight: 600;
       text-align: center;
       line-height: 1.35;
-      min-height: 38px;
+      min-height: 42px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .field-helper-note {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--chc-slate-body);
-      margin-top: 5px;
-      line-height: 1.35;
+      margin-top: 6px;
+      line-height: 1.45;
       text-align: left;
     }
     /* Inline Confirmation Bars */
@@ -383,10 +399,10 @@
       background-color: #fef2f2;
       border: 1.5px solid #dc2626;
       border-radius: 8px;
-      padding: 12px 16px;
-      margin: 12px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
       color: #991b1b;
-      font-size: 14.5px;
+      font-size: 15.5px;
       font-weight: 600;
       align-items: center;
       justify-content: space-between;
@@ -407,8 +423,8 @@
       color: #ffffff;
       border: none;
       border-radius: 5px;
-      padding: 7px 14px;
-      font-size: 14px;
+      padding: 8px 16px;
+      font-size: 15px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -421,8 +437,8 @@
       color: var(--chc-slate-dark);
       border: 1px solid #cbd5e1;
       border-radius: 5px;
-      padding: 7px 14px;
-      font-size: 14px;
+      padding: 8px 16px;
+      font-size: 15px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -435,49 +451,61 @@
       background-color: #fffbeb;
       color: #78350f;
       border-radius: 8px;
-      padding: 14px 16px;
-      margin-top: 18px;
-      margin-bottom: 18px;
-      font-size: 16px;
-      line-height: 1.55;
+      padding: 16px 20px;
+      margin-top: 22px;
+      margin-bottom: 22px;
+      font-size: 17px;
+      line-height: 1.65;
       text-wrap: pretty;
     }
     .amber-callout-title {
       font-weight: 700;
       color: #92400e;
-      margin-bottom: 4px;
-      font-size: 16px;
+      margin-bottom: 6px;
+      font-size: 18px;
     }
     .next-steps-container {
       border: 2px solid var(--chc-border);
       background-color: var(--chc-footer-bg);
-      padding: 16px;
+      padding: 20px 22px;
       border-radius: 8px;
-      margin-top: 18px;
-      margin-bottom: 18px;
+      margin-top: 24px;
+      margin-bottom: 24px;
       text-align: center;
     }
     .next-steps-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       text-transform: uppercase;
       color: var(--chc-navy);
-      margin-bottom: 6px;
-      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
     }
     .next-steps-subtitle {
-      font-size: 15px;
+      font-size: 16.5px;
       color: var(--chc-slate-body);
-      line-height: 1.5;
-      margin-bottom: 14px;
+      line-height: 1.6;
+      margin: 0 auto 16px auto;
+      max-width: 720px;
       text-wrap: pretty;
     }
     .button-grid {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       justify-content: space-between;
     }
     @media (max-width: 640px) {
+      .container {
+        padding: 18px;
+      }
+      td {
+        padding: 12px 14px;
+        font-size: 17px;
+      }
+      .sub-item {
+        padding-left: 20px;
+        font-size: 16.5px;
+      }
       .button-grid {
         flex-direction: column;
       }
@@ -495,7 +523,7 @@
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 13px 16px;
+      padding: 15px 18px;
       text-align: center;
       text-decoration: none;
       display: flex;
@@ -516,14 +544,21 @@
       outline-offset: 2px;
     }
     .button-header {
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 700;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     .button-sub {
-      font-size: 15px;
-      font-weight: 500;
+      font-size: 17px;
+      font-weight: 700;
       color: #ffffff;
+    }
+    .checkout-note {
+      font-size: 14px;
+      color: var(--chc-slate-body);
+      margin-top: 12px;
+      margin-bottom: 0;
+      line-height: 1.45;
     }
     .controls {
       display: flex;
@@ -531,19 +566,19 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
-      margin-bottom: 18px;
-      font-size: 15px;
+      margin-top: 16px;
+      margin-bottom: 20px;
+      font-size: 16px;
       color: var(--chc-slate-body);
     }
     .reset-btn {
       background: #ffffff;
       border: 1px solid #cbd5e1;
       color: #64748b;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 5px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 15px;
       font-family: inherit;
     }
     .reset-btn:hover {
@@ -560,7 +595,7 @@
       text-align: center;
       font-size: 13px;
       color: var(--chc-slate-body);
-      margin-top: 16px;
+      margin-top: 20px;
       line-height: 1.5;
     }
   </style>
@@ -585,6 +620,11 @@
 
   <main class="container">
 
+    <!-- Reassurance Opener -->
+    <div class="reassurance-banner">
+      <strong>Take this one step at a time:</strong> You do not need to gather all of this today. Start with Section 1 and Section 2, and tick items off as they arrive.
+    </div>
+
     <!-- Section 117 Signpost -->
     <div class="signpost-banner">
       <strong>Was your relative ever detained in hospital under Section 3 of the Mental Health Act?</strong>
@@ -593,17 +633,17 @@
 
     <!-- Checklist Card 0: Common Claim Data -->
     <div class="card">
-      <h2 class="card-title">Claim Details </h2>
+      <h2 class="card-title">Claim Details</h2>
       <div class="card-subtitle">Fill in these details once and refer back when needed.</div>
       <div id="validationBanner" class="validation-banner" role="alert"></div>
       <table class="data-input-table">
         <tbody>
           <tr>
-            <td style="width: 36%; font-weight: 600; padding-top: 18px;"><label for="data_name">Claimant Name</label></td>
+            <td style="width: 36%; font-weight: 600; padding-top: 20px;"><label for="data_name">Claimant Name</label></td>
             <td><input type="text" id="data_name" class="data-input-field" placeholder="Enter full name"></td>
           </tr>
           <tr>
-            <td style="font-weight: 600; padding-top: 18px;"><label for="data_dob">Date of Birth</label></td>
+            <td style="font-weight: 600; padding-top: 20px;"><label for="data_dob">Date of Birth</label></td>
             <td>
               <div class="date-input-wrapper">
                 <input type="text" id="data_dob" class="data-input-field date-text-input" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" autocomplete="off">
@@ -616,18 +656,18 @@
             </td>
           </tr>
           <tr>
-            <td style="font-weight: 600; padding-top: 18px;"><label for="data_nhs">NHS Number</label></td>
+            <td style="font-weight: 600; padding-top: 20px;"><label for="data_nhs">NHS Number</label></td>
             <td>
               <input type="text" id="data_nhs" class="data-input-field" placeholder="123 456 7890" maxlength="12" inputmode="numeric" autocomplete="off">
               <div id="error_data_nhs" class="field-error" role="alert"></div>
             </td>
           </tr>
           <tr>
-            <td style="font-weight: 600; padding-top: 18px;"><label for="data_address">Addresses &amp; Postcodes for Period of Claim</label></td>
+            <td style="font-weight: 600; padding-top: 20px;"><label for="data_address">Addresses &amp; Postcodes for Period of Claim</label></td>
             <td><textarea id="data_address" class="data-input-field" placeholder="Enter care home or residential address history"></textarea></td>
           </tr>
           <tr>
-            <td style="font-weight: 600; padding-top: 18px;">Claim Period</td>
+            <td style="font-weight: 600; padding-top: 20px;">Claim Period</td>
             <td>
               <div class="date-range-wrapper">
                 <div class="date-field-group">
@@ -645,7 +685,7 @@
                 <div class="date-field-group">
                   <label for="data_end_date" class="date-field-label">
                     Claim End Date
-                    <span style="font-weight: normal; font-size: 13px; color: #64748b;">(Date of Death if applicable)</span>
+                    <span style="font-weight: normal; font-size: 13.5px; color: #64748b;">(Date of Death if applicable)</span>
                   </label>
                   <div class="date-input-wrapper">
                     <input type="text" id="data_end_date" class="data-input-field date-text-input" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" autocomplete="off">
@@ -726,7 +766,7 @@
     <!-- Mid-Page Call to Action Box -->
     <div class="next-steps-container">
       <div class="next-steps-title">Don't Get Fobbed Off With Summaries</div>
-      <div class="next-steps-subtitle">Ask casually and GPs often send a 2-page summary while care homes send a basic care plan, leaving out the daily logs, eMAR charts, and free-text notes a CHC claim actually depends on. Our CHC &amp; PUPoC Record-Gathering Template Pack (£49, deductible from our £249 Full Record Audit using code TOOLKIT49) gives you the exact UK GDPR and AHRA wording, authority forms, and escalation letters to force full, unredacted PDFs within legal&nbsp;deadlines.</div>
+      <div class="next-steps-subtitle">Ask casually and GPs often send a 2-page summary while care homes send a basic care plan, leaving out the daily logs, eMAR charts, and free-text notes a CHC claim actually depends on. Our CHC &amp; PUPoC Record-Gathering Template Pack (<strong>£49</strong>, deductible from our <strong>£249</strong> Full Record Audit using code <strong>TOOLKIT49</strong>) gives you the exact UK GDPR and AHRA wording, authority forms, and escalation letters to force full, unredacted PDFs within legal&nbsp;deadlines.</div>
       <div class="button-grid">
         <a href="https://payhip.com/b/gVMrR" target="_blank" rel="noopener" class="chc-button">
           <span class="button-header">Get Template Pack</span>
@@ -737,6 +777,7 @@
           <span class="button-sub">Full Record Audit (£249)</span>
         </a>
       </div>
+      <p class="checkout-note">Instant digital download via Payhip (cards, PayPal, Apple Pay) or secure Stripe checkout for audits.</p>
     </div>
 
     <!-- Checklist Card 3: Extended Core Providers -->
@@ -872,7 +913,7 @@
     <!-- Bottom Call to Action Box -->
     <div class="next-steps-container">
       <div class="next-steps-title">Ready to take the next step?</div>
-      <div class="next-steps-subtitle">Need complete, audit-ready records? Start with the £49 Template Pack (deductible from our £249 Full Record Audit using code TOOLKIT49). Already hold full GP, care home, and clinical PDFs? Send them in for an independent viability&nbsp;check.</div>
+      <div class="next-steps-subtitle">Need complete, audit-ready records? Start with the <strong>£49</strong> Template Pack (deductible from our <strong>£249</strong> Full Record Audit using code <strong>TOOLKIT49</strong>). Already hold full GP, care home, and clinical PDFs? Send them in for an independent viability&nbsp;check.</div>
       <div class="button-grid">
         <a href="https://payhip.com/b/gVMrR" target="_blank" rel="noopener" class="chc-button">
           <span class="button-header">Need Records?</span>
@@ -883,6 +924,7 @@
           <span class="button-sub">Audit the Records (£249)</span>
         </a>
       </div>
+      <p class="checkout-note">Instant digital download via Payhip (cards, PayPal, Apple Pay) or secure Stripe checkout for audits.</p>
     </div>
 
     <!-- Bottom Matching Centered Download Button -->
@@ -898,7 +940,7 @@
     </div>
 
     <footer class="legal-footer">
-      &copy; 2026 CROWDROP LTD (trading as CHC Blueprint) &bull; Company No. 15925462 &bull; Suite A, 82 James Carter Road, Mildenhall, IP28 7DE<br>
+      &copy; 2026 CROWDROP LTD (t/a CHC Blueprint) &bull; Co. No. 15925462 &bull; Suite A, 82 James Carter Road, Mildenhall, IP28 7DE<br>
       England &amp; Wales only &bull; <a href="mailto:info@chcblueprint.co.uk" class="inline-link">info@chcblueprint.co.uk</a> &bull; <a href="https://blackcrowman.github.io/chc-docs/privacy.html" target="_blank" rel="noopener" class="inline-link">Privacy Policy</a> &bull; <a href="https://blackcrowman.github.io/chc-docs/terms.html" target="_blank" rel="noopener" class="inline-link">Terms of Service</a>
     </footer>
   </main>
